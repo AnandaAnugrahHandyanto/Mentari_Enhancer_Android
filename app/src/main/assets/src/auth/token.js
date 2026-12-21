@@ -2257,8 +2257,8 @@ console.log("Token.js sedang dijalankan!");
       : `<div class="user-initial">${userInitial}</div>`;
 
     userInfoTab.innerHTML = `
-      <div class="settings-grid" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="setting-card user-card" style="padding:16px;">
+      <div class="settings-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;">
+        <div class="setting-card user-card" style="grid-column:1 / -1;padding:16px;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div class="user-card-header" style="margin:0;flex-shrink:0;">
               ${userImage}
