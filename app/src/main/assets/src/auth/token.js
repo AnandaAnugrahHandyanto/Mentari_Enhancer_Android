@@ -1844,11 +1844,6 @@ console.log("Token.js sedang dijalankan!");
     const popup = document.getElementById("token-runner-popup");
     if (popup) {
       popup.classList.toggle("collapsed");
-      const isCollapsed = popup.classList.contains("collapsed");
-      const lightningBtn = document.getElementById("runTokenButton");
-      if (lightningBtn) {
-        lightningBtn.style.display = isCollapsed ? "" : "none";
-      }
     }
   }
 
