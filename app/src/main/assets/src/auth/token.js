@@ -1151,37 +1151,41 @@ console.log("Token.js sedang dijalankan!");
         .settings-grid {
             display: flex !important;
             flex-direction: column !important;
-            gap: 10px !important;
-            padding: 6px 2px !important;
+            gap: 14px !important;
+            padding: 8px 4px !important;
         }
         .setting-card {
-            background: rgba(30, 41, 59, 0.78) !important;
-            border: 1px solid rgba(148, 163, 184, 0.18) !important;
-            border-radius: 14px !important;
-            padding: 12px 14px !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+            background: rgba(15, 23, 42, 0.85) !important;
+            border: 1px solid rgba(99, 102, 241, 0.28) !important;
+            border-radius: 18px !important;
+            padding: 16px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
             overflow: hidden !important;
         }
         .setting-card .toggle-item {
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
-            padding: 8px 0 !important;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.1) !important;
+            padding: 10px 0 !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
         }
         .setting-card .toggle-item:last-child {
             border-bottom: none !important;
-            padding-bottom: 2px !important;
+            padding-bottom: 0 !important;
         }
         .setting-card .theme-selector {
             display: grid !important;
             grid-template-columns: repeat(3, 1fr) !important;
-            gap: 6px !important;
+            gap: 8px !important;
+            background: rgba(15, 23, 42, 0.5) !important;
+            padding: 4px !important;
+            border-radius: 12px !important;
         }
         .setting-card .settings-input {
-            padding: 10px 12px !important;
+            padding: 12px 14px !important;
             font-size: 13px !important;
-            border-radius: 10px !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(148, 163, 184, 0.2) !important;
         }
         #token-runner-popup.mentari-light .setting-card {
             background: rgba(255, 255, 255, 0.94) !important;
