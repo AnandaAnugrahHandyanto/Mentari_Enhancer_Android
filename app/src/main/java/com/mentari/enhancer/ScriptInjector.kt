@@ -66,7 +66,7 @@ object ScriptInjector {
                 if (target) {
                     var marker = document.createElement('div');
                     marker.id = 'mentari-mod-token-script';
-                    marker.dataset.version = '7.3';
+                    marker.dataset.version = '7.4';
                     marker.style.display = 'none';
                     target.appendChild(marker);
                 }
@@ -76,7 +76,7 @@ object ScriptInjector {
             window.chrome = window.chrome || {};
             window.chrome.runtime = window.chrome.runtime || {
                 lastError: null,
-                getManifest: function() { return { version: '7.3' }; },
+                getManifest: function() { return { version: '7.4' }; },
                 getURL: function(path) {
                     return 'file:///android_asset/' + path.replace(/^\/+/, '');
                 },
