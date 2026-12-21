@@ -14,45 +14,48 @@ object ScriptInjector {
             if (window.__mentariAndroidPolyfill) return;
             window.__mentariAndroidPolyfill = true;
 
+            window.__mmMessageListeners = window.__mmMessageListeners || [];
             window.chrome = window.chrome || {};
             window.chrome.runtime = window.chrome.runtime || {
                 lastError: null,
+                getManifest: function() { return { version: '7.2' }; },
                 getURL: function(path) {
                     return 'file:///android_asset/' + path.replace(/^\/+/, '');
                 },
                 sendMessage: function(message, callback) {
                     var cb = typeof message === 'function' ? message : callback;
                     var msg = typeof message === 'object' && message !== null ? message : {};
-                    var res = { ok: true };
-                    if (msg.type === 'MM_CHECK_SESSION') {
-                        var activated = false;
-                        try {
-                            var stored = JSON.parse(AndroidStorage.getItems('["mm_activated"]') || '{}');
-                            activated = stored.mm_activated === true || stored.mm_activated === 'true';
-                        } catch (e) {}
-                        res = { ok: activated };
-                    } else if (msg.type === 'MM_ACTIVATE') {
-                        try {
-                            AndroidStorage.setItems(JSON.stringify({
-                                mm_activated: true,
-                                mm_activation_key: msg.activationKey || ''
-                            }));
-                        } catch (e) {}
-                        res = { ok: true };
-                    } else if (msg.type === 'MM_GET_GEMINI_KEY_STATUS') {
-                        var hasKey = false;
-                        try {
-                            var storedKey = JSON.parse(AndroidStorage.getItems('["geminiApiKey"]') || '{}');
-                            hasKey = !!storedKey.geminiApiKey;
-                        } catch (e) {}
-                        res = { ok: true, hasKey: hasKey };
-                    }
-                    if (typeof cb === 'function') {
-                        try { cb(res); } catch (e) {}
-                    }
-                    return Promise.resolve(res);
+                    return new Promise(function(resolve) {
+                        var responded = false;
+                        var sendResponse = function(res) {
+                            if (responded) return;
+                            responded = true;
+                            if (typeof cb === 'function') {
+                                try { cb(res); } catch (e) {}
+                            }
+                            resolve(res);
+                        };
+                        var listeners = window.__mmMessageListeners || [];
+                        if (listeners.length === 0) {
+                            sendResponse({ ok: false, error: 'No background listener' });
+                            return;
+                        }
+                        for (var i = 0; i < listeners.length; i++) {
+                            try {
+                                listeners[i](msg, {}, sendResponse);
+                            } catch (e) {
+                                sendResponse({ ok: false, error: e.message });
+                            }
+                        }
+                    });
                 },
-                onMessage: { addListener: function() {} }
+                onMessage: {
+                    addListener: function(fn) {
+                        if (typeof fn === 'function') {
+                            window.__mmMessageListeners.push(fn);
+                        }
+                    }
+                }
             };
 
             window.chrome.storage = window.chrome.storage || {};
@@ -103,6 +106,7 @@ object ScriptInjector {
 
         if (!isMentari && !isMyUnpam) return emptyList()
 
+        list.add("src/background/serviceWorker.js")
         list.add("src/utils/haptic.js")
 
         if (isMentari && !isLogin) {
