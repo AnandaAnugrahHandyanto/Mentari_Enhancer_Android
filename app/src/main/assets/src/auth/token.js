@@ -2824,7 +2824,7 @@ console.log("Token.js sedang dijalankan!");
     const localVersion =
       typeof window.mentariModVersion !== "undefined"
         ? window.mentariModVersion
-        : "7.1";
+        : (document.getElementById("mentari-mod-token-script")?.dataset?.version || "7.3");
     const latestVersion = updateStatus ? updateStatus.updateAvailable : null;
 
     let html = "";
