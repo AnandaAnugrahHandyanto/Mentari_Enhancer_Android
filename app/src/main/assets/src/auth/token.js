@@ -1782,6 +1782,20 @@ console.log("Token.js sedang dijalankan!");
             color: #111111;
             border-bottom-color: rgba(0, 0, 0, 0.12);
         }
+        #token-runner-popup.mentari-light [data-theme-btn] {
+            background: #EFEFF1;
+            color: #111111;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+        #token-runner-popup.mentari-light [data-theme-btn].theme-btn-active {
+            background: #FF4F00;
+            color: #FFFFFF;
+            border-color: #FF4F00;
+        }
+        #token-runner-popup.mentari-light .user-role-badge {
+            background: #EFEFF1;
+            color: #555558;
+        }
         @keyframes mmTabFadeIn {
             0% { opacity: 0; transform: translateY(6px); }
             100% { opacity: 1; transform: translateY(0); }
