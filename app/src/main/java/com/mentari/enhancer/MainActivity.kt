@@ -69,8 +69,15 @@ class MainActivity : AppCompatActivity() {
                             if (origFetch) {
                                 window.fetch = function(input, init) {
                                     try {
-                                        var h = init && init.headers;
-                                        var auth = h && (h.Authorization || h.authorization || (typeof h.get === 'function' ? h.get('Authorization') : null));
+                                        var h = (init && init.headers) || (input && input.headers);
+                                        var auth = null;
+                                        if (h) {
+                                            if (typeof h.get === 'function') {
+                                                auth = h.get('Authorization') || h.get('authorization');
+                                            } else {
+                                                auth = h.Authorization || h.authorization;
+                                            }
+                                        }
                                         if (auth && String(auth).indexOf('Bearer ') === 0) {
                                             localStorage.setItem('mentari_auth_token', String(auth).slice(7));
                                         }
