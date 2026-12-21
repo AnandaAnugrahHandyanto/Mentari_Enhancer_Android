@@ -22,7 +22,23 @@ object ScriptInjector {
                 },
                 sendMessage: function(message, callback) {
                     var cb = typeof message === 'function' ? message : callback;
+                    var msg = typeof message === 'object' && message !== null ? message : {};
                     var res = { ok: true };
+                    if (msg.type === 'MM_CHECK_SESSION') {
+                        var activated = false;
+                        try {
+                            var stored = JSON.parse(AndroidStorage.getItems('["mm_activated"]') || '{}');
+                            activated = stored.mm_activated === true || stored.mm_activated === 'true';
+                        } catch (e) {}
+                        res = { ok: activated };
+                    } else if (msg.type === 'MM_GET_GEMINI_KEY_STATUS') {
+                        var hasKey = false;
+                        try {
+                            var storedKey = JSON.parse(AndroidStorage.getItems('["geminiApiKey"]') || '{}');
+                            hasKey = !!storedKey.geminiApiKey;
+                        } catch (e) {}
+                        res = { ok: true, hasKey: hasKey };
+                    }
                     if (typeof cb === 'function') {
                         try { cb(res); } catch (e) {}
                     }
