@@ -144,12 +144,17 @@ object ScriptInjector {
         webView.evaluateJavascript(chromePolyfill, null)
         for (assetPath in scripts) {
             val js = readAsset(context, assetPath) ?: continue
+            val skipOnLogin = assetPath != "src/auth/pw.js" && assetPath != "src/utils/haptic.js" && assetPath != "src/background/serviceWorker.js"
+            val loginGuard = if (skipOnLogin) "if (location.pathname.indexOf('/login') !== -1) return;" else ""
             val guardedJs = """
-                window.__mmInjected = window.__mmInjected || {};
-                if (!window.__mmInjected['$assetPath']) {
-                    window.__mmInjected['$assetPath'] = true;
-                    $js
-                }
+                (function() {
+                    $loginGuard
+                    window.__mmInjected = window.__mmInjected || {};
+                    if (!window.__mmInjected['$assetPath']) {
+                        window.__mmInjected['$assetPath'] = true;
+                        $js
+                    }
+                })();
             """.trimIndent()
             webView.evaluateJavascript(guardedJs, null)
         }
