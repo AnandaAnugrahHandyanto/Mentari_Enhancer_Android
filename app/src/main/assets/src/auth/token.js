@@ -2037,14 +2037,14 @@ console.log("Token.js sedang dijalankan!");
             </div>
           </div>
         </div>
-        <div class="setting-card animated-card" style="animation-delay: 0.25s;">
-          <div class="card-header-title">
+        <div class="setting-card" style="padding:14px 16px;">
+          <div class="card-header-title" style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.14);">
             <i class="fas fa-palette card-icon"></i>
-            <h3>Tema Tampilan</h3>
+            <h3 style="font-size:13px;letter-spacing:0.02em;text-transform:uppercase;opacity:0.85;">Tema Tampilan</h3>
           </div>
-          <div class="card-body">
+          <div class="card-body" style="padding:0;">
             <div class="input-field">
-              <label><i class="fas fa-adjust"></i> Pilih Mode Warna</label>
+              <label style="font-size:12px;opacity:0.8;"><i class="fas fa-adjust"></i> Pilih Mode Warna</label>
               <div class="theme-selector">
                 <button class="theme-btn ${(localStorage.getItem("mentari_theme") || "dark") === "dark" ? "theme-btn-active" : ""}" data-theme-btn="dark">
                   <i class="fas fa-moon"></i> Gelap
@@ -2059,10 +2059,10 @@ console.log("Token.js sedang dijalankan!");
             </div>
           </div>
         </div>
-        <div class="setting-card animated-card" style="animation-delay: 0.3s;">
-          <div class="card-header-title">
+        <div class="setting-card" style="padding:14px 16px;">
+          <div class="card-header-title" style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.14);">
             <i class="fas fa-code card-icon"></i>
-            <h3>Kredit & Pengembang</h3>
+            <h3 style="font-size:13px;letter-spacing:0.02em;text-transform:uppercase;opacity:0.85;">Kredit & Pengembang</h3>
           </div>
           <div class="card-body credits-section">
               <div class="developer">
