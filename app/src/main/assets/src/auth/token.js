@@ -1151,12 +1151,15 @@ console.log("Token.js sedang dijalankan!");
         .settings-grid {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
+            padding: 4px 2px;
         }
         .setting-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 16px;
+            padding: 4px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
             overflow: hidden;
         }
         .animated-card {
