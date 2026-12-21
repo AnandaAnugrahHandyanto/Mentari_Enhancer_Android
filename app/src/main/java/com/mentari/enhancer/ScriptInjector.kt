@@ -19,6 +19,11 @@ object ScriptInjector {
                 st.id = 'mm-android-input-fix';
                 st.textContent = 'input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; }';
                 (document.head || document.documentElement).appendChild(st);
+                document.addEventListener('focusin', function(e) {
+                    if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable]')) {
+                        try { AndroidStorage.showKeyboard(); } catch (err) {}
+                    }
+                }, true);
             }
 
             if (typeof navigator !== 'undefined') {

@@ -5,16 +5,27 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.view.inputmethod.InputMethodManager
 import android.webkit.JavascriptInterface
+import android.webkit.WebView
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
  * Bridges `chrome.storage.local` calls from injected extension scripts
- * to Android SharedPreferences, and provides native haptic vibration.
+ * to Android SharedPreferences, and provides native haptic vibration & keyboard trigger.
  */
-class ChromeStorageBridge(private val context: Context) {
+class ChromeStorageBridge(private val context: Context, private val webView: WebView) {
     private val prefs = context.getSharedPreferences("mentari_chrome_storage", Context.MODE_PRIVATE)
+
+    @JavascriptInterface
+    fun showKeyboard() {
+        webView.post {
+            webView.requestFocusFromTouch()
+            val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            imm?.showSoftInput(webView, InputMethodManager.SHOW_IMPLICIT)
+        }
+    }
 
     @JavascriptInterface
     fun vibrate(durationMs: Long) {

@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity() {
             allowFileAccess = true
         }
 
-        webView.addJavascriptInterface(ChromeStorageBridge(this), "AndroidStorage")
+        webView.addJavascriptInterface(ChromeStorageBridge(this, webView), "AndroidStorage")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
