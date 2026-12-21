@@ -1202,33 +1202,50 @@ console.log("Token.js sedang dijalankan!");
         #token-runner-popup.mentari-light .input-field label {
             color: #475569 !important;
         }
-        /* Obsidian & Indigo Overhaul */
+        /* Obsidian & Orange Hologram Overhaul */
+        @keyframes mmOrangeHolo {
+            0% { box-shadow: 0 0 24px rgba(249, 115, 22, 0.35), 0 24px 60px rgba(0, 0, 0, 0.7); border-color: rgba(249, 115, 22, 0.55); }
+            50% { box-shadow: 0 0 38px rgba(251, 146, 60, 0.55), 0 24px 60px rgba(0, 0, 0, 0.7); border-color: rgba(251, 191, 36, 0.75); }
+            100% { box-shadow: 0 0 24px rgba(249, 115, 22, 0.35), 0 24px 60px rgba(0, 0, 0, 0.7); border-color: rgba(249, 115, 22, 0.55); }
+        }
         #token-runner-popup {
             background: rgba(9, 13, 22, 0.96) !important;
-            border: 1px solid rgba(249, 115, 22, 0.45) !important;
-            border-radius: 22px !important;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+            border: 1.5px solid rgba(249, 115, 22, 0.55) !important;
+            border-radius: 24px !important;
+            animation: mmOrangeHolo 4s ease-in-out infinite !important;
+        }
+        #token-runner-popup .mm-macos-split {
+            display: flex !important;
+            flex-direction: column !important;
         }
         #token-runner-popup .popup-header {
-            background: rgba(15, 23, 42, 0.9) !important;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+            background: linear-gradient(90deg, rgba(249, 115, 22, 0.16), rgba(15, 23, 42, 0.95)) !important;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.25) !important;
             padding: 12px 16px !important;
         }
         #token-runner-popup .token-tabs {
-            background: rgba(15, 23, 42, 0.7) !important;
-            padding: 6px !important;
+            display: flex !important;
+            flex-direction: row !important;
+            width: 100% !important;
+            overflow-x: auto !important;
+            background: rgba(15, 23, 42, 0.8) !important;
+            padding: 8px !important;
             gap: 6px !important;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.1) !important;
+            border-right: none !important;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.2) !important;
         }
         #token-runner-popup .token-tab {
-            border-radius: 12px !important;
-            padding: 8px 12px !important;
+            flex: 0 0 auto !important;
+            border-radius: 999px !important;
+            padding: 7px 14px !important;
             font-weight: 600 !important;
+            transition: transform 0.2s ease, background 0.2s ease !important;
         }
         #token-runner-popup .token-tab.active {
-            background: #F97316 !important;
+            background: linear-gradient(135deg, #F97316, #EA580C) !important;
             color: #FFFFFF !important;
-            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4) !important;
+            transform: scale(1.03) !important;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.45) !important;
         }
         #token-runner-popup.mentari-light {
             background: rgba(248, 250, 252, 0.97) !important;
