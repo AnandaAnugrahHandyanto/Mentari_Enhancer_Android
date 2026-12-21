@@ -161,8 +161,11 @@ class MainActivity : AppCompatActivity() {
 
         val root = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
-            setBackgroundColor(android.graphics.Color.parseColor("#0F172A"))
-            setPadding(40, 28, 40, 36)
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(android.graphics.Color.parseColor("#0B1120"))
+                cornerRadii = floatArrayOf(48f, 48f, 48f, 48f, 0f, 0f, 0f, 0f)
+            }
+            setPadding(44, 24, 44, 40)
         }
 
         val handle = View(this).apply {
