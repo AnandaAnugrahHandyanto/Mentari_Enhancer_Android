@@ -2844,7 +2844,8 @@ console.log("Token.js sedang dijalankan!");
 
     let html = "";
 
-    if (latestVersion && latestVersion !== localVersion) {
+    const _mmMajorMinor = (v) => String(v || "").split(".").slice(0, 2).join(".");
+    if (latestVersion && _mmMajorMinor(latestVersion) !== _mmMajorMinor(localVersion)) {
       // Update available — eye-catching banner
       html += `
       <div class="version-info-banner update-banner">
