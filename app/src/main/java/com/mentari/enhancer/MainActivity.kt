@@ -152,9 +152,6 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnRefresh).setOnClickListener { v ->
             animateTap(v) { webView.reload() }
         }
-        findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener { v ->
-            animateTap(v) { showNativeHubSheet() }
-        }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {

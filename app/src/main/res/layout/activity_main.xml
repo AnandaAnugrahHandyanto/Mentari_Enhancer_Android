@@ -80,23 +80,9 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/nav_refresh"
-            android:textColor="#94A3B8"
+            android:textColor="#E2E8F0"
             android:textSize="12sp"
             app:cornerRadius="14dp"
             app:rippleColor="#336366F1" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSettings"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1.15"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="Hub"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            app:backgroundTint="#4F46E5"
-            app:cornerRadius="14dp" />
     </LinearLayout>
 </LinearLayout>

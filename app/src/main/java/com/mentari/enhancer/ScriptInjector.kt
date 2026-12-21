@@ -25,7 +25,7 @@ object ScriptInjector {
             if (!document.getElementById('mm-android-input-fix')) {
                 var st = document.createElement('style');
                 st.id = 'mm-android-input-fix';
-                st.textContent = 'input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; } #runTokenButton { display: none !important; }';
+                st.textContent = 'input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; } #gemini_chatbot, .gemini_chatbot-container { background: rgba(9, 13, 22, 0.96) !important; border: 1px solid rgba(99, 102, 241, 0.4) !important; border-radius: 20px !important; box-shadow: 0 20px 50px rgba(0,0,0,0.6) !important; }';
                 (document.head || document.documentElement).appendChild(st);
                 document.addEventListener('focusin', function(e) {
                     if (e.target && e.target.matches && e.target.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]), textarea, [contenteditable]')) {
