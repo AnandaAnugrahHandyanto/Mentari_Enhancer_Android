@@ -76,12 +76,27 @@ console.log("Token.js sedang dijalankan!");
         }
       }
 
-      const manifestUrl =
-        "https://raw.githubusercontent.com/AnandaAnugrahHandyanto/Mentari_Enhancer/main/manifest.json?_=" +
-        new Date().getTime();
-      const manifestResponse = await fetch(manifestUrl);
-      const remoteManifest = await manifestResponse.json();
-      const latestVersion = remoteManifest.version;
+      let latestVersion = null;
+      try {
+        const releaseRes = await fetch(
+          "https://api.github.com/repos/AnandaAnugrahHandyanto/Mentari_Enhancer/releases/latest"
+        );
+        if (releaseRes.ok) {
+          const releaseData = await releaseRes.json();
+          if (releaseData && releaseData.tag_name) {
+            latestVersion = releaseData.tag_name.replace(/^v/i, "");
+          }
+        }
+      } catch (_) {}
+
+      if (!latestVersion) {
+        const manifestUrl =
+          "https://raw.githubusercontent.com/AnandaAnugrahHandyanto/Mentari_Enhancer/main/manifest.json?_=" +
+          new Date().getTime();
+        const manifestResponse = await fetch(manifestUrl);
+        const remoteManifest = await manifestResponse.json();
+        latestVersion = remoteManifest.version;
+      }
 
       const isOutdated = (local, ref) => {
         if (!local || !ref) return false;
