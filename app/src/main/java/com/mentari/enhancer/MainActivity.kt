@@ -129,17 +129,31 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<MaterialButton>(R.id.btnMentari).setOnClickListener {
-            webView.loadUrl(URL_MENTARI)
+        val dock = findViewById<android.widget.LinearLayout>(R.id.floatingBottomDock)
+        dock.background = android.graphics.drawable.GradientDrawable().apply {
+            setColor(android.graphics.Color.parseColor("#CC1E293B"))
+            cornerRadius = 72f
+            setStroke(2, android.graphics.Color.parseColor("#33FFFFFF"))
         }
-        findViewById<MaterialButton>(R.id.btnMyUnpam).setOnClickListener {
-            webView.loadUrl(URL_MYUNPAM)
+
+        fun animateTap(view: View, action: () -> Unit) {
+            view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(80).withEndAction {
+                view.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+                action()
+            }.start()
         }
-        findViewById<MaterialButton>(R.id.btnRefresh).setOnClickListener {
-            webView.reload()
+
+        findViewById<MaterialButton>(R.id.btnMentari).setOnClickListener { v ->
+            animateTap(v) { webView.loadUrl(URL_MENTARI) }
         }
-        findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener {
-            showNativeHubSheet()
+        findViewById<MaterialButton>(R.id.btnMyUnpam).setOnClickListener { v ->
+            animateTap(v) { webView.loadUrl(URL_MYUNPAM) }
+        }
+        findViewById<MaterialButton>(R.id.btnRefresh).setOnClickListener { v ->
+            animateTap(v) { webView.reload() }
+        }
+        findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener { v ->
+            animateTap(v) { showNativeHubSheet() }
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
