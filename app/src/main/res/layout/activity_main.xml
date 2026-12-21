@@ -49,53 +49,15 @@
         </LinearLayout>
 
         <!-- Centered Window Title -->
-        <LinearLayout
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/app_name"
-                android:textColor="#F5F5F6"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:letterSpacing="-0.01" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:background="#26262B"
-                android:paddingHorizontal="6dp"
-                android:paddingVertical="1dp"
-                android:text="macOS"
-                android:textColor="#9E9EA4"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Right Control Center / Hub Trigger -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnHub"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="32dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
-            android:paddingHorizontal="10dp"
-            android:text="Hub"
-            android:textColor="#FF4F00"
-            android:textSize="12sp"
+            android:text="@string/app_name"
+            android:textColor="#F5F5F6"
+            android:textSize="13sp"
             android:textStyle="bold"
-            app:cornerRadius="8dp"
-            app:rippleColor="#33FF4F00" />
+            android:letterSpacing="-0.01" />
     </RelativeLayout>
 
     <View

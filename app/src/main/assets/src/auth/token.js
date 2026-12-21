@@ -1743,6 +1743,70 @@ console.log("Token.js sedang dijalankan!");
             transition-property: opacity, transform !important;
             transition-duration: .5s !important;
         }
+
+        /* macOS Redesign Override (Forum -> Setting) */
+        @keyframes mmTabFadeIn {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        #token-runner-popup .token-tab-content.active {
+            animation: mmTabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+        }
+        #token-runner-popup .course-card,
+        #token-runner-popup .forum-item,
+        #token-runner-popup .topic-item,
+        #token-runner-popup .stat-card,
+        #token-runner-popup .control-card,
+        #token-runner-popup .student-list-card,
+        #token-runner-popup .student-card,
+        #token-runner-popup .notification-item,
+        #token-runner-popup .note-card,
+        #token-runner-popup .feedback-button,
+        #token-runner-popup .setting-card,
+        #token-runner-popup .user-info-card,
+        #token-runner-popup .toggle-item,
+        #token-runner-popup .token-info-section {
+            background: var(--mm-surface, #1C1C1F) !important;
+            border: 1px solid var(--mm-border, rgba(255,255,255,0.12)) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, box-shadow 0.15s ease !important;
+        }
+        #token-runner-popup .course-card:hover,
+        #token-runner-popup .stat-card:hover,
+        #token-runner-popup .feedback-button:hover,
+        #token-runner-popup .notification-item:hover {
+            transform: translateY(-2px) !important;
+            border-color: var(--mm-border-strong, rgba(255,255,255,0.24)) !important;
+        }
+        #token-runner-popup .token-button {
+            background: #FF4F00 !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            transition: background 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        #token-runner-popup .token-button:active {
+            transform: scale(0.96) !important;
+        }
+        #token-runner-popup input[type="text"],
+        #token-runner-popup input[type="number"],
+        #token-runner-popup input[type="password"],
+        #token-runner-popup textarea,
+        #token-runner-popup select {
+            background: var(--mm-input-bg, #141416) !important;
+            color: var(--mm-text, #F5F5F6) !important;
+            border: 1px solid var(--mm-border, rgba(255,255,255,0.12)) !important;
+            border-radius: 8px !important;
+        }
+        #token-runner-popup input:focus,
+        #token-runner-popup textarea:focus,
+        #token-runner-popup select:focus {
+            outline: none !important;
+            border-color: #FF4F00 !important;
+            box-shadow: 0 0 0 3px rgba(255, 79, 0, 0.18) !important;
+        }
     `;
 
     document.head.appendChild(style);
