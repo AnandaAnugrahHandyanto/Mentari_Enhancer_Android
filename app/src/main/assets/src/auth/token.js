@@ -508,7 +508,6 @@ console.log("Token.js sedang dijalankan!");
         <span class="popup-title">MENTARI <strong>ENHANCER</strong></span>
         <div class="token-popup-actions" style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="mm-theme-toggle" aria-label="Ubah tema terang atau gelap" title="Ubah tema"></button>
-          <button id="token-reset-btn" title="Reset Cache & Track Ulang"><i class="fa-solid fa-rotate-right fa-fw"></i></button>
           <button id="mm-close-popup-btn" title="Tutup" style="background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.35);border-radius:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:bold;">&times;</button>
         </div>
       </div>
@@ -2202,10 +2201,6 @@ console.log("Token.js sedang dijalankan!");
         }
       }
     });
-
-    document
-      .getElementById("token-reset-btn")
-      .addEventListener("click", refreshAndTrackWithLoading);
 
     document.querySelectorAll(".token-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
