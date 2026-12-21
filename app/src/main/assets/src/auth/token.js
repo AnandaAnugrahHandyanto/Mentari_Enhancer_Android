@@ -1942,47 +1942,47 @@ console.log("Token.js sedang dijalankan!");
       : `<div class="user-initial">${userInitial}</div>`;
 
     userInfoTab.innerHTML = `
-      <div class="settings-grid">
-        <div class="setting-card user-card animated-card">
-          <div class="user-card-header">
+      <div class="settings-grid" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="setting-card user-card" style="display:flex;align-items:center;gap:14px;padding:14px 16px;">
+          <div class="user-card-header" style="margin:0;flex-shrink:0;">
             ${userImage}
           </div>
-          <div class="user-card-body">
-            <h3 class="user-name">${tokenInfo.fullname}</h3>
-            <p class="user-nim">${tokenInfo.username}</p>
-            <span class="user-role-badge">${tokenInfo.role}</span>
+          <div class="user-card-body" style="text-align:left;padding:0;min-width:0;flex:1;">
+            <h3 class="user-name" style="margin:0 0 2px 0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tokenInfo.fullname}</h3>
+            <p class="user-nim" style="margin:0 0 6px 0;font-size:12px;opacity:0.75;font-family:monospace;">${tokenInfo.username}</p>
+            <span class="user-role-badge" style="font-size:11px;padding:2px 8px;border-radius:6px;">${tokenInfo.role}</span>
           </div>
         </div>
-        <div class="setting-card animated-card" style="animation-delay: 0.1s;">
-          <div class="card-header-title">
+        <div class="setting-card" style="padding:14px 16px;">
+          <div class="card-header-title" style="margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.14);">
             <i class="fas fa-key card-icon"></i>
-            <h3>Kunci & Integrasi</h3>
+            <h3 style="font-size:13px;letter-spacing:0.02em;text-transform:uppercase;opacity:0.85;">Kunci & Integrasi</h3>
           </div>
-          <div class="card-body">
+          <div class="card-body" style="padding:0;gap:10px;">
             <div class="input-field">
-              <label for="activation-key-input">
+              <label for="activation-key-input" style="font-size:12px;opacity:0.8;">
                 <i class="fas fa-shield-alt"></i> Kunci Aktivasi
               </label>
               <input type="password" id="activation-key-input" class="settings-input" placeholder="Masukkan Kunci Aktivasi Anda">
             </div>
             <div class="input-field">
-              <label for="gemini-api-key-input">
+              <label for="gemini-api-key-input" style="font-size:12px;opacity:0.8;">
                 <i class="fab fa-google"></i> Kunci API Gemini
               </label>
               <input type="password" id="gemini-api-key-input" class="settings-input" placeholder="Opsional: Masukkan Kunci API Gemini">
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-              <button id="save-keys-btn" class="token-button save-button" style="flex:1;min-width:140px;"><i class="fas fa-save"></i> Simpan Kunci</button>
-              <button id="logout-activation-btn" type="button" class="token-button mm-btn-danger" style="flex:1;min-width:140px;"><i class="fas fa-sign-out-alt"></i> Logout Aktivasi</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button id="save-keys-btn" class="token-button save-button" style="flex:1;min-width:130px;"><i class="fas fa-save"></i> Simpan Kunci</button>
+              <button id="logout-activation-btn" type="button" class="token-button mm-btn-danger" style="flex:1;min-width:130px;"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
           </div>
         </div>
-        <div class="setting-card animated-card" style="animation-delay: 0.2s;">
-          <div class="card-header-title">
+        <div class="setting-card" style="padding:14px 16px;">
+          <div class="card-header-title" style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.14);">
             <i class="fas fa-toggle-on card-icon"></i>
-            <h3>Pengaturan Fitur</h3>
+            <h3 style="font-size:13px;letter-spacing:0.02em;text-transform:uppercase;opacity:0.85;">Pengaturan Fitur</h3>
           </div>
-          <div class="card-body">
+          <div class="card-body" style="padding:0;">
             <div class="toggle-item">
               <div class="toggle-info">
                 <i class="fas fa-tasks toggle-icon"></i>
