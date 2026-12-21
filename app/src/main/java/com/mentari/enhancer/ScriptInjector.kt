@@ -21,6 +21,11 @@ object ScriptInjector {
                 (document.head || document.documentElement).appendChild(st);
                 document.addEventListener('focusin', function(e) {
                     if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable]')) {
+                        if (e.target.id === 'gemini_activationKeyInput' || e.target.id === 'gemini_apiKeyInput') {
+                            var label = e.target.id === 'gemini_activationKeyInput' ? 'Masukkan Kunci Aktivasi' : 'Masukkan Gemini API Key';
+                            try { AndroidStorage.promptInput(e.target.id, label, e.target.value || ''); } catch (err) {}
+                            return;
+                        }
                         try { AndroidStorage.showKeyboard(); } catch (err) {}
                     }
                 }, true);

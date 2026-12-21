@@ -27,6 +27,39 @@ class ChromeStorageBridge(private val context: Context, private val webView: Web
     }
 
     @JavascriptInterface
+    fun promptInput(inputId: String, title: String, currentValue: String) {
+        webView.post {
+            val editText = android.widget.EditText(context).apply {
+                setText(currentValue)
+                setSelection(text.length)
+                setSingleLine(true)
+            }
+            android.app.AlertDialog.Builder(context)
+                .setTitle(title)
+                .setView(editText)
+                .setPositiveButton("OK") { _, _ ->
+                    val escaped = JSONObject.quote(editText.text.toString())
+                    val idEscaped = JSONObject.quote(inputId)
+                    webView.evaluateJavascript(
+                        """
+                        (function() {
+                            var el = document.getElementById($idEscaped);
+                            if (el) {
+                                el.value = $escaped;
+                                el.dispatchEvent(new Event('input', { bubbles: true }));
+                                el.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        })();
+                        """.trimIndent(),
+                        null
+                    )
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+        }
+    }
+
+    @JavascriptInterface
     fun vibrate(durationMs: Long) {
         val ms = durationMs.coerceIn(10L, 1000L)
         val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
