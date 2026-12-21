@@ -57,6 +57,43 @@ class MainActivity : AppCompatActivity() {
                 return false
             }
 
+            override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                super.onPageStarted(view, url, favicon)
+                if (url != null && url.startsWith("https://mentari.unpam.ac.id") && view != null) {
+                    view.evaluateJavascript(
+                        """
+                        (function() {
+                            if (window.__mmAuthSniffer) return;
+                            window.__mmAuthSniffer = true;
+                            var origFetch = window.fetch;
+                            if (origFetch) {
+                                window.fetch = function(input, init) {
+                                    try {
+                                        var h = init && init.headers;
+                                        var auth = h && (h.Authorization || h.authorization || (typeof h.get === 'function' ? h.get('Authorization') : null));
+                                        if (auth && String(auth).indexOf('Bearer ') === 0) {
+                                            localStorage.setItem('mentari_auth_token', String(auth).slice(7));
+                                        }
+                                    } catch (e) {}
+                                    return origFetch.apply(this, arguments);
+                                };
+                            }
+                            var origSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+                            XMLHttpRequest.prototype.setRequestHeader = function(k, v) {
+                                try {
+                                    if (String(k).toLowerCase() === 'authorization' && String(v).indexOf('Bearer ') === 0) {
+                                        localStorage.setItem('mentari_auth_token', String(v).slice(7));
+                                    }
+                                } catch (e) {}
+                                return origSetHeader.apply(this, arguments);
+                            };
+                        })();
+                        """.trimIndent(),
+                        null
+                    )
+                }
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 swipeRefresh.isRefreshing = false
