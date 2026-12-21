@@ -77,6 +77,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        swipeRefresh.isEnabled = false
         swipeRefresh.setOnRefreshListener {
             webView.reload()
         }

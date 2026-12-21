@@ -14,6 +14,16 @@ object ScriptInjector {
             if (window.__mentariAndroidPolyfill) return;
             window.__mentariAndroidPolyfill = true;
 
+            if (typeof navigator !== 'undefined') {
+                navigator.vibrate = function(pattern) {
+                    try {
+                        var ms = Array.isArray(pattern) ? (pattern[0] || 20) : (Number(pattern) || 20);
+                        AndroidStorage.vibrate(ms);
+                    } catch (e) {}
+                    return true;
+                };
+            }
+
             if (!document.getElementById('mentari-mod-token-script') && document.body) {
                 var marker = document.createElement('div');
                 marker.id = 'mentari-mod-token-script';
