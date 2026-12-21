@@ -1834,8 +1834,51 @@ console.log("Token.js sedang dijalankan!");
         #token-runner-popup:not(.collapsed) .popup-toggle {
             display: none;
         }
-        #token-runner-popup .token-tab-content.active {
-            animation: mmTabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        /* Total Redesign: Top Segmented Pill Navigation + Full-Width Content */
+        #token-runner-popup .mm-macos-split {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        #token-runner-popup .token-tabs {
+            width: 100% !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            gap: 6px !important;
+            padding: 10px 14px !important;
+            border-right: none !important;
+            border-bottom: 1px solid var(--mm-border, rgba(255,255,255,0.10)) !important;
+            background: var(--mm-surface-secondary, #18181B) !important;
+            scrollbar-width: none !important;
+        }
+        #token-runner-popup .token-tabs::-webkit-scrollbar {
+            display: none !important;
+        }
+        #token-runner-popup .token-tab {
+            width: auto !important;
+            flex: 0 0 auto !important;
+            padding: 7px 14px !important;
+            border-radius: 999px !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            background: transparent !important;
+            color: var(--mm-text-muted, #9E9EA4) !important;
+            border: 1px solid transparent !important;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        #token-runner-popup .token-tab.active {
+            background: #FF4F00 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 12px rgba(255, 79, 0, 0.30) !important;
+        }
+        #token-runner-popup .token-tab.active i {
+            color: #FFFFFF !important;
+        }
+        #token-runner-popup .tab-content-wrapper {
+            padding: 0 !important;
+        }
+        #token-runner-popup .token-tab-content {
+            padding: 16px !important;
         }
         #token-runner-popup .course-card,
         #token-runner-popup .forum-item,
