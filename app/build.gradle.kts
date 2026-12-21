@@ -11,8 +11,8 @@ android {
         applicationId = "com.mentari.enhancer"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "7.2"
+        versionCode = 2
+        versionName = "7.3"
     }
 
     buildTypes {

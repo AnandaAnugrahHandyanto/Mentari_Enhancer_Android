@@ -42,7 +42,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v7.2.${{ github.run_number }}
-          name: Mentari Enhancer Android v7.2.${{ github.run_number }}
+          tag_name: v7.3.${{ github.run_number }}
+          name: Mentari Enhancer Android v7.3.${{ github.run_number }}
           body: Automated Android Debug APK build from `${{ github.sha }}`.
           files: app/build/outputs/apk/debug/app-debug.apk
