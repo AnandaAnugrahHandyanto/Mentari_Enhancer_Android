@@ -112,6 +112,7 @@ object ScriptInjector {
         if (isMentari && !isLogin) {
             list.add("src/utils/hologramTheme.js")
             list.add("src/auth/apiKeyManager.js")
+            list.add("src/auth/token.js")
             list.add("src/content/content.js")
             list.add("src/features/gemini.js")
             list.add("src/content/home.js")
