@@ -130,12 +130,11 @@ object ScriptInjector {
         for (assetPath in scripts) {
             val js = readAsset(context, assetPath) ?: continue
             val guardedJs = """
-                (function() {
-                    window.__mmInjected = window.__mmInjected || {};
-                    if (window.__mmInjected['$assetPath']) return;
+                window.__mmInjected = window.__mmInjected || {};
+                if (!window.__mmInjected['$assetPath']) {
                     window.__mmInjected['$assetPath'] = true;
-                })();
-                $js
+                    $js
+                }
             """.trimIndent()
             webView.evaluateJavascript(guardedJs, null)
         }
