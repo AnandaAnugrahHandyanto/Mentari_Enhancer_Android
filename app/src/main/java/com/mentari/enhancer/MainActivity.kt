@@ -79,7 +79,10 @@ class MainActivity : AppCompatActivity() {
                                             }
                                         }
                                         if (auth && String(auth).indexOf('Bearer ') === 0) {
-                                            localStorage.setItem('mentari_auth_token', String(auth).slice(7));
+                                            var tok = String(auth).slice(7);
+                                            if (localStorage.getItem('mentari_auth_token') !== tok) {
+                                                localStorage.setItem('mentari_auth_token', tok);
+                                            }
                                         }
                                     } catch (e) {}
                                     return origFetch.apply(this, arguments);
