@@ -1932,32 +1932,63 @@ console.log("Token.js sedang dijalankan!");
             font-size: 20px;
         }
 
-        /* macOS System Settings & Profile Banner (#user-info-tab) */
+        /* macOS System Settings & SaaS Profile Banner (#user-info-tab) */
+        #token-runner-popup #user-info-tab .settings-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+        }
         #token-runner-popup #user-info-tab .user-card {
             display: flex !important;
             flex-direction: column !important;
-            padding: 16px !important;
-            margin-bottom: 12px !important;
-            border-radius: 14px !important;
+            padding: 18px !important;
+            margin-bottom: 0 !important;
+            border-radius: 16px !important;
             border: 1px solid var(--mm-border, rgba(255,255,255,0.12)) !important;
             background: var(--mm-surface, #1C1C1F) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14) !important;
         }
         #token-runner-popup #user-info-tab .setting-card {
-            padding: 14px 16px !important;
-            margin-bottom: 12px !important;
-            border-radius: 14px !important;
+            padding: 16px !important;
+            margin-bottom: 0 !important;
+            border-radius: 16px !important;
             border: 1px solid var(--mm-border, rgba(255,255,255,0.12)) !important;
             background: var(--mm-surface, #1C1C1F) !important;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+        }
+        #token-runner-popup #user-info-tab .card-header-title {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-bottom: 14px !important;
+            padding-bottom: 10px !important;
+            border-bottom: 1px solid var(--mm-border, rgba(255,255,255,0.08)) !important;
+        }
+        #token-runner-popup #user-info-tab .card-header-title .card-icon {
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 8px !important;
+            background: rgba(255, 79, 0, 0.14) !important;
+            color: #FF4F00 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 13px !important;
         }
         #token-runner-popup #user-info-tab .toggle-item {
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
+            gap: 12px !important;
             padding: 12px 14px !important;
             margin-bottom: 8px !important;
-            border-radius: 10px !important;
+            border-radius: 12px !important;
             background: var(--mm-surface-secondary, #222226) !important;
             border: 1px solid var(--mm-border, rgba(255,255,255,0.08)) !important;
+            transition: transform 0.15s ease, border-color 0.15s ease !important;
+        }
+        #token-runner-popup #user-info-tab .toggle-item:last-child {
+            margin-bottom: 0 !important;
         }
         #token-runner-popup #forum-list,
         #token-runner-popup #notifications-list {
@@ -2257,8 +2288,8 @@ console.log("Token.js sedang dijalankan!");
       : `<div class="user-initial">${userInitial}</div>`;
 
     userInfoTab.innerHTML = `
-      <div class="settings-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;">
-        <div class="setting-card user-card" style="grid-column:1 / -1;padding:16px;">
+      <div class="settings-grid" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="setting-card user-card" style="padding:18px;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div class="user-card-header" style="margin:0;flex-shrink:0;">
               ${userImage}
