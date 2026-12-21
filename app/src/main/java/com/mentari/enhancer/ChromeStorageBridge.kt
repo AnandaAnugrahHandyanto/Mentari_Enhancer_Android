@@ -21,7 +21,6 @@ class ChromeStorageBridge(private val context: Context, private val webView: Web
     @JavascriptInterface
     fun showKeyboard() {
         webView.post {
-            webView.requestFocusFromTouch()
             val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
             imm?.showSoftInput(webView, InputMethodManager.SHOW_IMPLICIT)
         }
