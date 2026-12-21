@@ -41,12 +41,15 @@ object ScriptInjector {
                 }
             } catch (e) {}
 
-            if (!document.getElementById('mentari-mod-token-script') && document.body) {
-                var marker = document.createElement('div');
-                marker.id = 'mentari-mod-token-script';
-                marker.dataset.version = '7.2';
-                marker.style.display = 'none';
-                document.body.appendChild(marker);
+            if (!document.getElementById('mentari-mod-token-script')) {
+                var target = document.body || document.documentElement;
+                if (target) {
+                    var marker = document.createElement('div');
+                    marker.id = 'mentari-mod-token-script';
+                    marker.dataset.version = '7.2';
+                    marker.style.display = 'none';
+                    target.appendChild(marker);
+                }
             }
 
             window.__mmMessageListeners = window.__mmMessageListeners || [];
