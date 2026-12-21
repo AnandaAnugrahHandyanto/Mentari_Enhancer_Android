@@ -25,7 +25,7 @@ object ScriptInjector {
             if (!document.getElementById('mm-android-input-fix')) {
                 var st = document.createElement('style');
                 st.id = 'mm-android-input-fix';
-                st.textContent = 'input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; } #runTokenButton { display: none !important; }';
+                st.textContent = 'input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; } #runTokenButton, #token-runner-popup { display: none !important; }';
                 (document.head || document.documentElement).appendChild(st);
                 document.addEventListener('focusin', function(e) {
                     if (e.target && e.target.matches && e.target.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]), textarea, [contenteditable]')) {

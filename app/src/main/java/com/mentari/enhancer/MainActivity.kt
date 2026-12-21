@@ -258,8 +258,17 @@ class MainActivity : AppCompatActivity() {
             setSingleLine(true)
             setPadding(0, 20, 0, 20)
         }
+        val etNotes = android.widget.EditText(this).apply {
+            hint = "Catatan Pribadi..."
+            setHintTextColor(android.graphics.Color.parseColor("#64748B"))
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            setText(prefs.getString("native_notes", "") ?: "")
+            minLines = 2
+            maxLines = 4
+            setPadding(0, 12, 0, 16)
+        }
         val btnSave = MaterialButton(this).apply {
-            text = "Simpan Pengaturan"
+            text = "Simpan Semua"
             setTextColor(android.graphics.Color.WHITE)
             setBackgroundColor(android.graphics.Color.parseColor("#4F46E5"))
             cornerRadius = 24
@@ -268,11 +277,13 @@ class MainActivity : AppCompatActivity() {
                 val surveyOn = swSurvey.isChecked
                 val hapticOn = swHaptic.isChecked
                 val apiKey = etGemini.text.toString().trim()
+                val notes = etNotes.text.toString()
 
                 prefs.edit()
                     .putBoolean("native_auto_finish_quiz", quizOn)
                     .putBoolean("native_auto_fill_survey", surveyOn)
                     .putBoolean("native_haptic_enabled", hapticOn)
+                    .putString("native_notes", notes)
                     .apply()
                 if (apiKey.isNotEmpty()) {
                     prefs.edit().putString("geminiApiKey", apiKey).apply()
@@ -298,6 +309,7 @@ class MainActivity : AppCompatActivity() {
         root.addView(swSurvey)
         root.addView(swHaptic)
         root.addView(etGemini)
+        root.addView(etNotes)
         root.addView(btnSave)
 
         sheet.setContentView(root)
