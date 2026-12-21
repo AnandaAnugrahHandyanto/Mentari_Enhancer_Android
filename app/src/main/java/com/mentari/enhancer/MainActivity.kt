@@ -138,6 +138,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnRefresh).setOnClickListener {
             webView.reload()
         }
+        findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener {
+            showNativeSettingsDialog()
+        }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -150,5 +153,69 @@ class MainActivity : AppCompatActivity() {
         })
 
         webView.loadUrl(URL_MENTARI)
+    }
+
+    private fun showNativeSettingsDialog() {
+        val prefs = getSharedPreferences("mentari_chrome_storage", MODE_PRIVATE)
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(48, 32, 48, 16)
+        }
+
+        val swQuiz = com.google.android.material.switchmaterial.SwitchMaterial(this).apply {
+            text = "Auto Selesai Kuis"
+            isChecked = prefs.getBoolean("native_auto_finish_quiz", false)
+        }
+        val swSurvey = com.google.android.material.switchmaterial.SwitchMaterial(this).apply {
+            text = "Auto Isi Kuesioner"
+            isChecked = prefs.getBoolean("native_auto_fill_survey", false)
+        }
+        val swHaptic = com.google.android.material.switchmaterial.SwitchMaterial(this).apply {
+            text = "Haptic Feedback"
+            isChecked = prefs.getBoolean("native_haptic_enabled", true)
+        }
+        val etGemini = android.widget.EditText(this).apply {
+            hint = "Gemini API Key (opsional)"
+            setText(prefs.getString("geminiApiKey", "") ?: "")
+            setSingleLine(true)
+        }
+
+        container.addView(swQuiz)
+        container.addView(swSurvey)
+        container.addView(swHaptic)
+        container.addView(etGemini)
+
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle("Pengaturan Mentari Enhancer")
+            .setView(container)
+            .setPositiveButton("Simpan") { _, _ ->
+                val quizOn = swQuiz.isChecked
+                val surveyOn = swSurvey.isChecked
+                val hapticOn = swHaptic.isChecked
+                val apiKey = etGemini.text.toString().trim()
+
+                prefs.edit()
+                    .putBoolean("native_auto_finish_quiz", quizOn)
+                    .putBoolean("native_auto_fill_survey", surveyOn)
+                    .putBoolean("native_haptic_enabled", hapticOn)
+                    .apply()
+
+                if (apiKey.isNotEmpty()) {
+                    prefs.edit().putString("geminiApiKey", apiKey).apply()
+                }
+
+                webView.evaluateJavascript(
+                    """
+                    (function() {
+                        localStorage.setItem('auto_finish_quiz', '$quizOn');
+                        localStorage.setItem('auto_fill_survey', '$surveyOn');
+                        localStorage.setItem('mentari_haptic_enabled', '$hapticOn');
+                    })();
+                    """.trimIndent(),
+                    null
+                )
+            }
+            .setNegativeButton("Tutup", null)
+            .show()
     }
 }
