@@ -1190,6 +1190,12 @@ Format jawaban akhir sebagai: "Jawaban: [huruf]"`;
         onQuizRouteChange();
       };
       window.addEventListener("popstate", onQuizRouteChange);
+      if (document.body) {
+        new MutationObserver(onQuizRouteChange).observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+      }
     }
   } catch (error) {
     const errorMsg = document.createElement("div");
