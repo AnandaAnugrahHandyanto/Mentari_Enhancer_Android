@@ -14,6 +14,13 @@ object ScriptInjector {
             if (window.__mentariAndroidPolyfill) return;
             window.__mentariAndroidPolyfill = true;
 
+            if (!document.getElementById('mm-android-input-fix')) {
+                var st = document.createElement('style');
+                st.id = 'mm-android-input-fix';
+                st.textContent = 'input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; pointer-events: auto !important; }';
+                (document.head || document.documentElement).appendChild(st);
+            }
+
             if (typeof navigator !== 'undefined') {
                 navigator.vibrate = function(pattern) {
                     try {
