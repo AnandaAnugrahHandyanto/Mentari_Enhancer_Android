@@ -512,26 +512,32 @@ console.log("Token.js sedang dijalankan!");
           <div id="forum-list"></div>
         </div>
         <div class="token-tab-content" id="notifications-tab">
-          <div class="token-info-section">
-            <h3 style="margin:0 0 4px 0;font-size:15px;font-weight:600;">Notifikasi Forum</h3>
-            <p style="margin:0;font-size:12.5px;color:var(--mm-text-muted,#515154);">Pantau balasan terbaru dari dosen dan teman sekelas di forum diskusi.</p>
+          <div class="token-info-section mm-macos-section-header">
+            <div class="mm-macos-header-badge"><i class="fas fa-bell"></i></div>
+            <div>
+              <h3 style="margin:0 0 2px 0;font-size:15px;font-weight:600;">Notifikasi Forum</h3>
+              <p style="margin:0;font-size:12.5px;color:var(--mm-text-muted,#9E9EA4);">Pantau balasan terbaru dari dosen dan teman sekelas di forum diskusi.</p>
+            </div>
           </div>
           <div id="notifications-list"></div>
         </div>
         <div class="token-tab-content" id="student-data-tab"></div>
         <div class="token-tab-content" id="notes-data-tab">
-          <div class="token-info-section centered-box">
-            <i class="fas fa-feather-alt big-icon"></i>
+          <div class="token-info-section centered-box mm-macos-empty-state">
+            <div class="mm-macos-empty-icon"><i class="fas fa-feather-alt"></i></div>
             <h3 style="margin:0;font-size:16px;font-weight:600;">Catatan Kuliah</h3>
-            <p style="margin:0;max-width:340px;">Simpan ringkasan materi, tenggat tugas, atau poin penting untuk mata kuliah yang sedang dibuka.</p>
+            <p style="margin:0;max-width:340px;font-size:13px;color:var(--mm-text-muted,#9E9EA4);">Simpan ringkasan materi, tenggat tugas, atau poin penting untuk mata kuliah yang sedang dibuka.</p>
             <button id="add-notes-section-btn" class="token-button"><i class="fas fa-plus"></i> Buat Catatan Baru</button>
           </div>
         </div>
         <div class="token-tab-content" id="feedback-data-tab">
           <div class="feedback-container">
-            <div class="token-info-section" style="margin-bottom:4px;">
-              <h3 style="margin:0 0 4px 0;font-size:15px;font-weight:600;">Pusat Masukan &amp; Bantuan</h3>
-              <p style="margin:0;font-size:12.5px;color:var(--mm-text-muted,#515154);">Laporkan kendala teknis atau ajukan ide fitur baru untuk pengembangan MENTARI MOD.</p>
+            <div class="token-info-section mm-macos-section-header" style="margin-bottom:4px;">
+              <div class="mm-macos-header-badge"><i class="fas fa-paper-plane"></i></div>
+              <div>
+                <h3 style="margin:0 0 2px 0;font-size:15px;font-weight:600;">Pusat Masukan &amp; Bantuan</h3>
+                <p style="margin:0;font-size:12.5px;color:var(--mm-text-muted,#9E9EA4);">Laporkan kendala teknis atau ajukan ide fitur baru untuk pengembangan MENTARI MOD.</p>
+              </div>
             </div>
             <div class="feedback-actions">
                 <a href="https://github.com/AnandaAnugrahHandyanto/Mentari_Enhancer/issues/new?template=bug_report.md&title=[BUG]%20Judul%20Bug" target="_blank" class="feedback-button bug">
@@ -1806,6 +1812,71 @@ console.log("Token.js sedang dijalankan!");
             outline: none;
             border-color: #FF4F00;
             box-shadow: 0 0 0 3px rgba(255, 79, 0, 0.18);
+        }
+
+        /* macOS Section Headers & Empty States */
+        #token-runner-popup .mm-macos-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+        }
+        #token-runner-popup .mm-macos-header-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 79, 0, 0.14);
+            color: #FF4F00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        #token-runner-popup .mm-macos-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            padding: 28px 20px;
+        }
+        #token-runner-popup .mm-macos-empty-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 79, 0, 0.14);
+            color: #FF4F00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* macOS System Settings & Profile Banner (#user-info-tab) */
+        #token-runner-popup #user-info-tab .user-info-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        #token-runner-popup #user-info-tab .setting-card {
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        #token-runner-popup #user-info-tab .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+        }
+        #token-runner-popup #forum-list,
+        #token-runner-popup #notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
     `;
 
