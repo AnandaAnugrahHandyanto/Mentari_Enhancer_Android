@@ -1,8 +1,9 @@
 <resources>
     <style name="Theme.MentariEnhancer" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">#F97316</item>
+        <item name="colorPrimary">#FF4F00</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="android:statusBarColor">#0F172A</item>
-        <item name="android:navigationBarColor">#1E293B</item>
+        <item name="android:statusBarColor">#141416</item>
+        <item name="android:navigationBarColor">#141416</item>
+        <item name="android:windowBackground">#141416</item>
     </style>
 </resources>

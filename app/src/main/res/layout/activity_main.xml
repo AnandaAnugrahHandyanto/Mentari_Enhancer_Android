@@ -4,22 +4,113 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0F172A">
+    android:background="#141416">
 
-    <com.google.android.material.appbar.MaterialToolbar
+    <!-- macOS Window Titlebar -->
+    <RelativeLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="#090D16"
-        app:title="@string/app_name"
-        app:titleTextColor="#F8FAFC" />
+        android:layout_height="46dp"
+        android:background="#1C1C1F"
+        android:paddingHorizontal="14dp">
+
+        <!-- Traffic Lights -->
+        <LinearLayout
+            android:id="@+id/macTrafficLights"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/tlClose"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="8dp"
+                android:background="@android:drawable/presence_online"
+                android:backgroundTint="#FF5F57" />
+
+            <View
+                android:id="@+id/tlMin"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="8dp"
+                android:background="@android:drawable/presence_online"
+                android:backgroundTint="#FEBC2E" />
+
+            <View
+                android:id="@+id/tlMax"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@android:drawable/presence_online"
+                android:backgroundTint="#28C840" />
+        </LinearLayout>
+
+        <!-- Centered Window Title -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="#F5F5F6"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.01" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="#26262B"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="1dp"
+                android:text="macOS"
+                android:textColor="#9E9EA4"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Right Control Center / Hub Trigger -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHub"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="Hub"
+            android:textColor="#FF4F00"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:cornerRadius="8dp"
+            app:rippleColor="#33FF4F00" />
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#26FFFFFF" />
 
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="2dp"
         android:max="100"
+        android:progressTint="#FF4F00"
+        android:progressBackgroundTint="#1C1C1F"
         android:visibility="gone" />
 
     <WebView
@@ -30,14 +121,15 @@
         android:focusable="true"
         android:focusableInTouchMode="true" />
 
+    <!-- macOS Floating Dock -->
     <LinearLayout
         android:id="@+id/floatingBottomDock"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginHorizontal="16dp"
+        android:layout_height="54dp"
+        android:layout_marginHorizontal="18dp"
         android:layout_marginTop="6dp"
         android:layout_marginBottom="12dp"
-        android:elevation="12dp"
+        android:elevation="16dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingHorizontal="8dp"
@@ -52,10 +144,11 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/nav_mentari"
-            android:textColor="#E2E8F0"
+            android:textColor="#F5F5F6"
             android:textSize="12sp"
+            android:textStyle="bold"
             app:cornerRadius="14dp"
-            app:rippleColor="#336366F1" />
+            app:rippleColor="#33FF4F00" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMyUnpam"
@@ -66,10 +159,10 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/nav_myunpam"
-            android:textColor="#E2E8F0"
+            android:textColor="#9E9EA4"
             android:textSize="12sp"
             app:cornerRadius="14dp"
-            app:rippleColor="#336366F1" />
+            app:rippleColor="#33FF4F00" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRefresh"
@@ -80,9 +173,9 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/nav_refresh"
-            android:textColor="#E2E8F0"
+            android:textColor="#9E9EA4"
             android:textSize="12sp"
             app:cornerRadius="14dp"
-            app:rippleColor="#336366F1" />
+            app:rippleColor="#33FF4F00" />
     </LinearLayout>
 </LinearLayout>

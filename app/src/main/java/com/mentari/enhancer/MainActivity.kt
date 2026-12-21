@@ -136,21 +136,79 @@ class MainActivity : AppCompatActivity() {
             setStroke(2, android.graphics.Color.parseColor("#33FFFFFF"))
         }
 
+        dock.background = android.graphics.drawable.GradientDrawable().apply {
+            setColor(android.graphics.Color.parseColor("#E61C1C1F"))
+            cornerRadius = 56f
+            setStroke(2, android.graphics.Color.parseColor("#2EFFFFFF"))
+        }
+
         fun animateTap(view: View, action: () -> Unit) {
-            view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(80).withEndAction {
-                view.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+            view.animate().scaleX(0.90f).scaleY(0.90f).setDuration(75).withEndAction {
+                view.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(180)
+                    .setInterpolator(android.view.animation.OvershootInterpolator(1.6f))
+                    .start()
                 action()
             }.start()
         }
 
-        findViewById<MaterialButton>(R.id.btnMentari).setOnClickListener { v ->
+        val btnMentari = findViewById<MaterialButton>(R.id.btnMentari)
+        val btnMyUnpam = findViewById<MaterialButton>(R.id.btnMyUnpam)
+        val btnRefresh = findViewById<MaterialButton>(R.id.btnRefresh)
+
+        fun setActiveDockTab(active: MaterialButton) {
+            listOf(btnMentari, btnMyUnpam, btnRefresh).forEach { btn ->
+                val isSelected = btn == active
+                btn.setTextColor(
+                    android.graphics.Color.parseColor(if (isSelected) "#F5F5F6" else "#9E9EA4")
+                )
+                btn.setBackgroundColor(
+                    if (isSelected) android.graphics.Color.parseColor("#26FFFFFF")
+                    else android.graphics.Color.TRANSPARENT
+                )
+            }
+        }
+        setActiveDockTab(btnMentari)
+
+        btnMentari.setOnClickListener { v ->
+            setActiveDockTab(btnMentari)
             animateTap(v) { webView.loadUrl(URL_MENTARI) }
         }
-        findViewById<MaterialButton>(R.id.btnMyUnpam).setOnClickListener { v ->
+        btnMyUnpam.setOnClickListener { v ->
+            setActiveDockTab(btnMyUnpam)
             animateTap(v) { webView.loadUrl(URL_MYUNPAM) }
         }
-        findViewById<MaterialButton>(R.id.btnRefresh).setOnClickListener { v ->
+        btnRefresh.setOnClickListener { v ->
             animateTap(v) { webView.reload() }
+        }
+
+        findViewById<View>(R.id.tlClose).setOnClickListener { v ->
+            animateTap(v) {
+                if (webView.canGoBack()) webView.goBack() else finish()
+            }
+        }
+        findViewById<View>(R.id.tlMin).setOnClickListener { v ->
+            animateTap(v) {
+                if (dock.visibility == View.VISIBLE) {
+                    dock.animate().alpha(0f).translationY(24f).setDuration(180).withEndAction {
+                        dock.visibility = View.GONE
+                    }.start()
+                } else {
+                    dock.alpha = 0f
+                    dock.translationY = 24f
+                    dock.visibility = View.VISIBLE
+                    dock.animate().alpha(1f).translationY(0f).setDuration(220)
+                        .setInterpolator(android.view.animation.OvershootInterpolator(1.2f)).start()
+                }
+            }
+        }
+        findViewById<View>(R.id.tlMax).setOnClickListener { v ->
+            animateTap(v) { webView.reload() }
+        }
+        findViewById<MaterialButton>(R.id.btnHub).setOnClickListener { v ->
+            animateTap(v) { showNativeHubSheet() }
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -173,8 +231,9 @@ class MainActivity : AppCompatActivity() {
         val root = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
             background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(android.graphics.Color.parseColor("#0B1120"))
+                setColor(android.graphics.Color.parseColor("#1C1C1F"))
                 cornerRadii = floatArrayOf(48f, 48f, 48f, 48f, 0f, 0f, 0f, 0f)
+                setStroke(2, android.graphics.Color.parseColor("#26FFFFFF"))
             }
             setPadding(44, 24, 44, 40)
         }
@@ -184,12 +243,15 @@ class MainActivity : AppCompatActivity() {
                 gravity = android.view.Gravity.CENTER_HORIZONTAL
                 bottomMargin = 20
             }
-            setBackgroundColor(android.graphics.Color.parseColor("#475569"))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(android.graphics.Color.parseColor("#555558"))
+                cornerRadius = 10f
+            }
         }
         val title = android.widget.TextView(this).apply {
-            text = "Mentari Mod Hub • v7.3"
-            textSize = 18f
-            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            text = "Mentari Mod Hub • macOS"
+            textSize = 17f
+            setTextColor(android.graphics.Color.parseColor("#F5F5F6"))
             setTypeface(null, android.graphics.Typeface.BOLD)
             setPadding(0, 0, 0, 16)
         }

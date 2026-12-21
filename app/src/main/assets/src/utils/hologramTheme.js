@@ -202,9 +202,10 @@
           border-radius: 50%;
           display: inline-block;
           cursor: pointer;
-          transition: filter 0.15s ease;
+          transition: filter 0.15s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .mm-tl:hover { filter: brightness(0.92); }
+        .mm-tl:hover { filter: brightness(0.92); transform: scale(1.08); }
+        .mm-tl:active { transform: scale(0.86); }
         .mm-tl-close { background: #FF5F57; border: 0.5px solid rgba(0, 0, 0, 0.16); }
         .mm-tl-min   { background: #FEBC2E; border: 0.5px solid rgba(0, 0, 0, 0.16); }
         .mm-tl-max   { background: #28C840; border: 0.5px solid rgba(0, 0, 0, 0.16); }
@@ -283,6 +284,38 @@
         #token-runner-popup *::-webkit-scrollbar-track,
         #geminiChatbot *::-webkit-scrollbar-track {
           background: transparent;
+        }
+
+        /* macOS Window & Tab Animations */
+        @keyframes mmWindowIn {
+          0% {
+            opacity: 0;
+            transform: scale(0.95) translateY(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+          }
+        }
+
+        @keyframes mmTabFadeIn {
+          0% {
+            opacity: 0;
+            transform: translateY(4px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        #token-runner-popup:not([style*="display: none"]):not(.collapsed):not(.minimized),
+        #geminiChatbot:not([style*="display: none"]):not(.collapsed):not(.minimized) {
+          animation: mmWindowIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        #token-runner-popup .tab-content.active {
+          animation: mmTabFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         /* Token Runner Popup (macOS Split-View Desktop Panel: Sidebar + Content) */
