@@ -14,6 +14,14 @@ object ScriptInjector {
             if (window.__mentariAndroidPolyfill) return;
             window.__mentariAndroidPolyfill = true;
 
+            if (!document.getElementById('mentari-mod-token-script') && document.body) {
+                var marker = document.createElement('div');
+                marker.id = 'mentari-mod-token-script';
+                marker.dataset.version = '7.2';
+                marker.style.display = 'none';
+                document.body.appendChild(marker);
+            }
+
             window.__mmMessageListeners = window.__mmMessageListeners || [];
             window.chrome = window.chrome || {};
             window.chrome.runtime = window.chrome.runtime || {
