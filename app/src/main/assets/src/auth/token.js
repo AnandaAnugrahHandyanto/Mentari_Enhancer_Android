@@ -1755,6 +1755,9 @@ console.log("Token.js sedang dijalankan!");
             0% { opacity: 0; transform: translateY(6px); }
             100% { opacity: 1; transform: translateY(0); }
         }
+        #token-runner-popup:not(.collapsed) .popup-toggle {
+            display: none;
+        }
         #token-runner-popup .token-tab-content.active {
             animation: mmTabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -2171,7 +2174,7 @@ console.log("Token.js sedang dijalankan!");
 
     userInfoTab.innerHTML = `
       <div class="settings-grid" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="setting-card user-card" style="padding:18px;background:linear-gradient(135deg,rgba(249,115,22,0.18),rgba(234,88,12,0.08)) !important;border:1px solid rgba(249,115,22,0.35) !important;">
+        <div class="setting-card user-card" style="padding:16px;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div class="user-card-header" style="margin:0;flex-shrink:0;">
               ${userImage}
