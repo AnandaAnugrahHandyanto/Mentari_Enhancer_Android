@@ -24,6 +24,23 @@ object ScriptInjector {
                 };
             }
 
+            try {
+                if (!localStorage.getItem('mentari_auth_token')) {
+                    var storages = [localStorage, sessionStorage];
+                    for (var s = 0; s < storages.length; s++) {
+                        var st = storages[s];
+                        for (var i = 0; i < st.length; i++) {
+                            var k = st.key(i);
+                            var v = st.getItem(k);
+                            if (v && v.indexOf('eyJ') === 0 && v.split('.').length === 3) {
+                                localStorage.setItem('mentari_auth_token', v);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (e) {}
+
             if (!document.getElementById('mentari-mod-token-script') && document.body) {
                 var marker = document.createElement('div');
                 marker.id = 'mentari-mod-token-script';
