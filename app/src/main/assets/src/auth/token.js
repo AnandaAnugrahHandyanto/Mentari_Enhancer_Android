@@ -1151,16 +1151,31 @@ console.log("Token.js sedang dijalankan!");
         .settings-grid {
             display: flex !important;
             flex-direction: column !important;
-            gap: 14px !important;
-            padding: 6px 2px !important;
+            gap: 12px !important;
+            padding: 4px 2px !important;
         }
         .setting-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92)) !important;
-            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+            background: rgba(30, 41, 59, 0.78) !important;
+            border: 1px solid rgba(148, 163, 184, 0.18) !important;
             border-radius: 16px !important;
-            padding: 6px !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+            padding: 4px !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
             overflow: hidden !important;
+        }
+        #token-runner-popup.mentari-light .setting-card {
+            background: rgba(255, 255, 255, 0.94) !important;
+            border: 1px solid rgba(15, 23, 42, 0.08) !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+        }
+        #token-runner-popup.mentari-light .card-header-title h3,
+        #token-runner-popup.mentari-light .user-name,
+        #token-runner-popup.mentari-light .toggle-info h4 {
+            color: #0f172a !important;
+        }
+        #token-runner-popup.mentari-light .user-nim,
+        #token-runner-popup.mentari-light .toggle-info p,
+        #token-runner-popup.mentari-light .input-field label {
+            color: #475569 !important;
         }
         .animated-card {
             opacity: 0;
