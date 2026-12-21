@@ -1151,16 +1151,37 @@ console.log("Token.js sedang dijalankan!");
         .settings-grid {
             display: flex !important;
             flex-direction: column !important;
-            gap: 12px !important;
-            padding: 4px 2px !important;
+            gap: 10px !important;
+            padding: 6px 2px !important;
         }
         .setting-card {
             background: rgba(30, 41, 59, 0.78) !important;
             border: 1px solid rgba(148, 163, 184, 0.18) !important;
-            border-radius: 16px !important;
-            padding: 4px !important;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
+            border-radius: 14px !important;
+            padding: 12px 14px !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
             overflow: hidden !important;
+        }
+        .setting-card .toggle-item {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 8px 0 !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1) !important;
+        }
+        .setting-card .toggle-item:last-child {
+            border-bottom: none !important;
+            padding-bottom: 2px !important;
+        }
+        .setting-card .theme-selector {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 6px !important;
+        }
+        .setting-card .settings-input {
+            padding: 10px 12px !important;
+            font-size: 13px !important;
+            border-radius: 10px !important;
         }
         #token-runner-popup.mentari-light .setting-card {
             background: rgba(255, 255, 255, 0.94) !important;
