@@ -4,6 +4,7 @@
 
 **Native Kotlin Android wrapper with WebView script injection for MENTARI & MyUNPAM**
 
+[![Latest Release](https://img.shields.io/github/v/release/AnandaAnugrahHandyanto/Mentari_Enhancer_Android?style=flat-square&color=FF4F00)](https://github.com/AnandaAnugrahHandyanto/Mentari_Enhancer_Android/releases/latest)
 [![Build Android APK](https://github.com/AnandaAnugrahHandyanto/Mentari_Enhancer_Android/actions/workflows/build.yml/badge.svg)](https://github.com/AnandaAnugrahHandyanto/Mentari_Enhancer_Android/actions/workflows/build.yml)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9.24-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/)
