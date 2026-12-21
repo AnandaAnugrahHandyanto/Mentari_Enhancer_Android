@@ -246,7 +246,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         val title = android.widget.TextView(this).apply {
-            text = "Mentari Mod Hub • macOS"
+            text = "Mentari Enhancer Hub"
             textSize = 17f
             setTextColor(android.graphics.Color.parseColor("#F5F5F6"))
             setTypeface(null, android.graphics.Typeface.BOLD)

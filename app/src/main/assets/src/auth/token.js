@@ -227,7 +227,7 @@ console.log("Token.js sedang dijalankan!");
       <div id="mm-force-update-card">
         <div class="fu-icon"><span role="img" aria-label="Warning">⚠️</span></div>
         <h2>Versi Ekstensi Usang</h2>
-        <p>Anda menggunakan versi <strong>MENTARI MOD</strong> yang sudah tidak didukung. Silakan perbarui ke versi terbaru untuk melanjutkan menggunakan semua fitur.</p>
+        <p>Anda menggunakan versi <strong>MENTARI ENHANCER</strong> yang sudah tidak didukung. Silakan perbarui ke versi terbaru untuk melanjutkan menggunakan semua fitur.</p>
         <a href="https://github.com/AnandaAnugrahHandyanto/Mentari_Enhancer/releases/latest" target="_blank" class="fu-btn">
           <i class="fas fa-download"></i> Update Sekarang
         </a>
@@ -450,7 +450,7 @@ console.log("Token.js sedang dijalankan!");
     popup.id = "token-runner-popup";
     popup.className = "collapsed";
     popup.innerHTML = `
-    <div class="popup-toggle" id="popup-toggle" title="Buka Mentari Mod">
+    <div class="popup-toggle" id="popup-toggle" title="Buka Mentari Enhancer">
       <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="mmBoltGrad" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
@@ -490,7 +490,7 @@ console.log("Token.js sedang dijalankan!");
           <span class="mm-tl-dot mm-tl-y"></span>
           <span class="mm-tl-dot mm-tl-g"></span>
         </div>
-        <span class="popup-title">MENTARI <strong>MOD</strong></span>
+        <span class="popup-title">MENTARI <strong>ENHANCER</strong></span>
         <div class="token-popup-actions" style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="mm-theme-toggle" aria-label="Ubah tema terang atau gelap" title="Ubah tema"></button>
           <button id="token-reset-btn" title="Reset Cache & Track Ulang"><i class="fa-solid fa-rotate-right fa-fw"></i></button>
@@ -537,7 +537,7 @@ console.log("Token.js sedang dijalankan!");
               <div class="mm-macos-header-badge"><i class="fas fa-paper-plane"></i></div>
               <div>
                 <h3 style="margin:0 0 2px 0;font-size:15px;font-weight:600;">Pusat Masukan &amp; Bantuan</h3>
-                <p style="margin:0;font-size:12.5px;color:var(--mm-text-muted,#9E9EA4);">Laporkan kendala teknis atau ajukan ide fitur baru untuk pengembangan MENTARI MOD.</p>
+                <p style="margin:0;font-size:12.5px;color:var(--mm-text-muted,#9E9EA4);">Laporkan kendala teknis atau ajukan ide fitur baru untuk pengembangan MENTARI ENHANCER.</p>
               </div>
             </div>
             <div class="feedback-actions">
@@ -1769,32 +1769,63 @@ console.log("Token.js sedang dijalankan!");
         }
         #token-runner-popup.mentari-light .tab-content-wrapper,
         #token-runner-popup.mentari-light .token-tab-content {
-            background: #F7F7F8;
-            color: #111111;
+            background: #F7F7F8 !important;
+            color: #111111 !important;
         }
         #token-runner-popup.mentari-light .token-tabs {
-            background: #EFEFF1;
-            border-right-color: rgba(0, 0, 0, 0.12);
+            background: #EFEFF1 !important;
+            border-right-color: rgba(0, 0, 0, 0.12) !important;
         }
         #token-runner-popup.mentari-light .mm-token-macos-header,
         #token-runner-popup.mentari-light .popup-header {
-            background: #FFFFFF;
-            color: #111111;
-            border-bottom-color: rgba(0, 0, 0, 0.12);
+            background: #FFFFFF !important;
+            color: #111111 !important;
+            border-bottom-color: rgba(0, 0, 0, 0.12) !important;
+        }
+        #token-runner-popup.mentari-light .setting-card,
+        #token-runner-popup.mentari-light .toggle-item,
+        #token-runner-popup.mentari-light .user-card,
+        #token-runner-popup.mentari-light .course-card,
+        #token-runner-popup.mentari-light .stat-card,
+        #token-runner-popup.mentari-light .control-card,
+        #token-runner-popup.mentari-light .student-list-card,
+        #token-runner-popup.mentari-light .notification-item,
+        #token-runner-popup.mentari-light .feedback-button,
+        #token-runner-popup.mentari-light .token-info-section {
+            background: #FFFFFF !important;
+            color: #111111 !important;
+            border-color: rgba(0, 0, 0, 0.12) !important;
         }
         #token-runner-popup.mentari-light [data-theme-btn] {
-            background: #EFEFF1;
-            color: #111111;
-            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: #EFEFF1 !important;
+            color: #111111 !important;
+            border: 1px solid rgba(0, 0, 0, 0.12) !important;
         }
         #token-runner-popup.mentari-light [data-theme-btn].theme-btn-active {
-            background: #FF4F00;
-            color: #FFFFFF;
-            border-color: #FF4F00;
+            background: #FF4F00 !important;
+            color: #FFFFFF !important;
+            border-color: #FF4F00 !important;
         }
         #token-runner-popup.mentari-light .user-role-badge {
-            background: #EFEFF1;
-            color: #555558;
+            background: #EFEFF1 !important;
+            color: #555558 !important;
+        }
+        #token-runner-popup.mentari-light .user-name,
+        #token-runner-popup.mentari-light .toggle-info h4,
+        #token-runner-popup.mentari-light .card-header-title h3,
+        #token-runner-popup.mentari-light .input-field label {
+            color: #111111 !important;
+        }
+        #token-runner-popup.mentari-light .toggle-info p,
+        #token-runner-popup.mentari-light .user-nim {
+            color: #555558 !important;
+        }
+        #token-runner-popup.mentari-light input,
+        #token-runner-popup.mentari-light textarea,
+        #token-runner-popup.mentari-light select {
+            background: #FFFFFF !important;
+            color: #111111 !important;
+            border-color: rgba(0, 0, 0, 0.18) !important;
         }
         @keyframes mmTabFadeIn {
             0% { opacity: 0; transform: translateY(6px); }
@@ -2234,7 +2265,7 @@ console.log("Token.js sedang dijalankan!");
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);font-size:12px;">
             <span style="display:inline-flex;align-items:center;gap:6px;color:#34d399;font-weight:600;"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;"></span> Lisensi Aktif</span>
-            <span style="opacity:0.75;font-family:monospace;font-weight:600;">Mentari Mod v7.2</span>
+            <span style="opacity:0.75;font-family:monospace;font-weight:600;">Mentari Enhancer v7.2</span>
           </div>
         </div>
         <div class="setting-card" style="padding:14px 16px;">
@@ -2669,7 +2700,7 @@ console.log("Token.js sedang dijalankan!");
       } else if (attempts >= MAX_ATTEMPTS) {
         clearInterval(checkInterval);
         console.warn(
-          `[MENTARI MOD] Gagal menemukan balasan ID #${targetReplyId} setelah ${MAX_ATTEMPTS} kali coba.`,
+          `[MENTARI ENHANCER] Gagal menemukan balasan ID #${targetReplyId} setelah ${MAX_ATTEMPTS} kali coba.`,
         );
       }
     }, 500);
@@ -2736,7 +2767,7 @@ console.log("Token.js sedang dijalankan!");
           <span class="update-detail-icon">🚀</span>
           <div>
             <div class="update-detail-title">Pembaruan Tersedia!</div>
-            <div class="update-detail-sub">MENTARI MOD v${latestVersion} sudah dirilis</div>
+            <div class="update-detail-sub">MENTARI ENHANCER v${latestVersion} sudah dirilis</div>
           </div>
         </div>
         <p class="update-detail-desc">Dapatkan fitur terbaru, perbaikan bug, dan peningkatan kinerja dengan memperbarui ekstensi sekarang.</p>

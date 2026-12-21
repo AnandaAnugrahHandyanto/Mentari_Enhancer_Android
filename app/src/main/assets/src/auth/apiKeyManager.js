@@ -49,8 +49,8 @@ function showActivationPopup(initialMessage = null) {
   if (window.MMTheme) window.MMTheme.injectSharedStyles();
 
   const headerBar = window.MMTheme
-    ? window.MMTheme.getTrafficLightsHTML("MENTARI MOD", "ACTIVATION")
-    : `<div class="gemini_popup-header"><div>🔑 Aktivasi MENTARI MOD</div></div>`;
+    ? window.MMTheme.getTrafficLightsHTML("MENTARI ENHANCER", "ACTIVATION")
+    : `<div class="gemini_popup-header"><div>🔑 Aktivasi MENTARI ENHANCER</div></div>`;
   const bgHolo = window.MMTheme ? window.MMTheme.getBackgroundHologramHTML() : "";
 
   const popupHtml = `
