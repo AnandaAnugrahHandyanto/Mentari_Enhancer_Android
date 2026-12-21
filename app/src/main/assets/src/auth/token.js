@@ -1149,18 +1149,18 @@ console.log("Token.js sedang dijalankan!");
         .feedback-button small { font-size: 12px; color: #888; }
         
         .settings-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            padding: 4px 2px;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+            padding: 6px 2px !important;
         }
         .setting-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.85));
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            border-radius: 16px;
-            padding: 4px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-            overflow: hidden;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92)) !important;
+            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+            border-radius: 16px !important;
+            padding: 6px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+            overflow: hidden !important;
         }
         .animated-card {
             opacity: 0;
