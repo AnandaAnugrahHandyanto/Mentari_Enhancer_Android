@@ -493,6 +493,7 @@ console.log("Token.js sedang dijalankan!");
         <div class="token-popup-actions" style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="mm-theme-toggle" aria-label="Ubah tema terang atau gelap" title="Ubah tema"></button>
           <button id="token-reset-btn" title="Reset Cache & Track Ulang"><i class="fa-solid fa-rotate-right fa-fw"></i></button>
+          <button id="mm-close-popup-btn" title="Tutup" style="background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.35);border-radius:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:bold;">&times;</button>
         </div>
       </div>
       <div class="mm-macos-split">
@@ -1729,6 +1730,13 @@ console.log("Token.js sedang dijalankan!");
       offsetX = 0,
       offsetY = 0;
     const header = popup.querySelector(".popup-header");
+    const closeBtn = popup.querySelector("#mm-close-popup-btn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleCollapse();
+      });
+    }
 
     function startDrag(clientX, clientY) {
       if (popup.classList.contains("collapsed")) return;
@@ -1833,6 +1841,11 @@ console.log("Token.js sedang dijalankan!");
     const popup = document.getElementById("token-runner-popup");
     if (popup) {
       popup.classList.toggle("collapsed");
+      const isCollapsed = popup.classList.contains("collapsed");
+      const lightningBtn = document.getElementById("runTokenButton");
+      if (lightningBtn) {
+        lightningBtn.style.display = isCollapsed ? "" : "none";
+      }
     }
   }
 
