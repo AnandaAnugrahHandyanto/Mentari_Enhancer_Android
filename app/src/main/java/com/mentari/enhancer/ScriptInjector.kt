@@ -14,6 +14,14 @@ object ScriptInjector {
             if (window.__mentariAndroidPolyfill) return;
             window.__mentariAndroidPolyfill = true;
 
+            if (!document.getElementById('mm-fa-cdn')) {
+                var fa = document.createElement('link');
+                fa.id = 'mm-fa-cdn';
+                fa.rel = 'stylesheet';
+                fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
+                (document.head || document.documentElement).appendChild(fa);
+            }
+
             if (!document.getElementById('mm-android-input-fix')) {
                 var st = document.createElement('style');
                 st.id = 'mm-android-input-fix';
