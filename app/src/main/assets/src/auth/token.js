@@ -1958,14 +1958,26 @@ console.log("Token.js sedang dijalankan!");
 
     userInfoTab.innerHTML = `
       <div class="settings-grid" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="setting-card user-card" style="display:flex;align-items:center;gap:14px;padding:14px 16px;">
+        <div class="setting-card user-card" style="display:flex;align-items:center;gap:14px;padding:16px;">
           <div class="user-card-header" style="margin:0;flex-shrink:0;">
             ${userImage}
           </div>
           <div class="user-card-body" style="text-align:left;padding:0;min-width:0;flex:1;">
-            <h3 class="user-name" style="margin:0 0 2px 0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tokenInfo.fullname}</h3>
-            <p class="user-nim" style="margin:0 0 6px 0;font-size:12px;opacity:0.75;font-family:monospace;">${tokenInfo.username}</p>
-            <span class="user-role-badge" style="font-size:11px;padding:2px 8px;border-radius:6px;">${tokenInfo.role}</span>
+            <h3 class="user-name" style="margin:0 0 4px 0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tokenInfo.fullname}</h3>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="user-nim" style="margin:0;font-size:12px;font-family:monospace;padding:2px 8px;border-radius:6px;background:rgba(99,102,241,0.14);color:#818cf8;">${tokenInfo.username}</span>
+              <span class="user-role-badge" style="font-size:11px;padding:2px 8px;border-radius:6px;">${tokenInfo.role}</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="setting-card" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12px;opacity:0.7;">Status</span>
+            <span style="font-size:12px;font-weight:600;color:#34d399;">● Aktif</span>
+          </div>
+          <div class="setting-card" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12px;opacity:0.7;">Versi</span>
+            <span style="font-size:12px;font-weight:600;font-family:monospace;">v7.2</span>
           </div>
         </div>
         <div class="setting-card" style="padding:14px 16px;">
