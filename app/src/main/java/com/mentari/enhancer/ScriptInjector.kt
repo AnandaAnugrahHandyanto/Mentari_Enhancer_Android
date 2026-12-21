@@ -16,10 +16,18 @@ object ScriptInjector {
 
             window.chrome = window.chrome || {};
             window.chrome.runtime = window.chrome.runtime || {
+                lastError: null,
                 getURL: function(path) {
                     return 'file:///android_asset/' + path.replace(/^\/+/, '');
                 },
-                sendMessage: function() { return Promise.resolve(); },
+                sendMessage: function(message, callback) {
+                    var cb = typeof message === 'function' ? message : callback;
+                    var res = { ok: true };
+                    if (typeof cb === 'function') {
+                        try { cb(res); } catch (e) {}
+                    }
+                    return Promise.resolve(res);
+                },
                 onMessage: { addListener: function() {} }
             };
 
