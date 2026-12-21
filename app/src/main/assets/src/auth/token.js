@@ -2194,6 +2194,13 @@ console.log("Token.js sedang dijalankan!");
     toggle.addEventListener("click", (e) => {
       e.stopPropagation();
       popup.classList.toggle("collapsed");
+      if (!popup.classList.contains("collapsed")) {
+        const now = Date.now();
+        if (!window.__mmLastAutoRefresh || now - window.__mmLastAutoRefresh > 30000) {
+          window.__mmLastAutoRefresh = now;
+          refreshAndTrackWithLoading();
+        }
+      }
     });
 
     document
