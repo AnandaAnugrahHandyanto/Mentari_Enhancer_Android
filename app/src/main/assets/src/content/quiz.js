@@ -1164,6 +1164,33 @@ Format jawaban akhir sebagai: "Jawaban: [huruf]"`;
     // Start both auto-start and auto-confirm processes
     autoStartQuiz();
     setupAutoConfirm();
+
+    // Re-trigger on SPA navigation (for web extension without full page reload)
+    if (!window.__mmQuizSpaHooked) {
+      window.__mmQuizSpaHooked = true;
+      let lastQuizHref = location.href;
+      const onQuizRouteChange = () => {
+        if (location.href === lastQuizHref) return;
+        lastQuizHref = location.href;
+        setTimeout(() => {
+          try {
+            autoStartQuiz();
+            setupAutoConfirm();
+          } catch (_) {}
+        }, 500);
+      };
+      const origPush = history.pushState;
+      const origReplace = history.replaceState;
+      history.pushState = function () {
+        origPush.apply(this, arguments);
+        onQuizRouteChange();
+      };
+      history.replaceState = function () {
+        origReplace.apply(this, arguments);
+        onQuizRouteChange();
+      };
+      window.addEventListener("popstate", onQuizRouteChange);
+    }
   } catch (error) {
     const errorMsg = document.createElement("div");
     errorMsg.style =
