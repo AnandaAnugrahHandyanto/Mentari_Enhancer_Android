@@ -31,6 +31,14 @@ object ScriptInjector {
                             activated = stored.mm_activated === true || stored.mm_activated === 'true';
                         } catch (e) {}
                         res = { ok: activated };
+                    } else if (msg.type === 'MM_ACTIVATE') {
+                        try {
+                            AndroidStorage.setItems(JSON.stringify({
+                                mm_activated: true,
+                                mm_activation_key: msg.activationKey || ''
+                            }));
+                        } catch (e) {}
+                        res = { ok: true };
                     } else if (msg.type === 'MM_GET_GEMINI_KEY_STATUS') {
                         var hasKey = false;
                         try {
