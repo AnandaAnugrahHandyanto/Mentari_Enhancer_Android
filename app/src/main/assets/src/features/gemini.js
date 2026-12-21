@@ -800,6 +800,73 @@ function addChatbotStyles() {
         font-size: 13px;
       }
     }
+
+    /* macOS + SaaS Redesign for Gemini Assistant */
+    #geminiChatbot {
+      background: var(--mm-window-bg, #141416) !important;
+      color: var(--mm-text, #F5F5F6) !important;
+      border: 1px solid var(--mm-border, rgba(255, 255, 255, 0.14)) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+      font-family: var(--mm-font, -apple-system, BlinkMacSystemFont, "Inter", sans-serif) !important;
+    }
+    #geminiChatbot .chatbot-header {
+      background: var(--mm-titlebar-bg, #1C1C1F) !important;
+      color: var(--mm-text, #F5F5F6) !important;
+      border-bottom: 1px solid var(--mm-border, rgba(255, 255, 255, 0.12)) !important;
+      padding: 12px 16px !important;
+    }
+    #geminiChatbot #chatContainer {
+      background: var(--mm-window-bg, #141416) !important;
+      padding: 14px !important;
+    }
+    #geminiChatbot .message {
+      border-radius: 14px !important;
+      padding: 10px 14px !important;
+      font-size: 13.5px !important;
+      line-height: 1.5 !important;
+      max-width: 86% !important;
+    }
+    #geminiChatbot .user-message {
+      background: #FF4F00 !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      box-shadow: 0 4px 14px rgba(255, 79, 0, 0.25) !important;
+    }
+    #geminiChatbot .bot-message,
+    #geminiChatbot .ai-message {
+      background: var(--mm-surface, #1C1C1F) !important;
+      color: var(--mm-text, #F5F5F6) !important;
+      border: 1px solid var(--mm-border, rgba(255, 255, 255, 0.12)) !important;
+    }
+    #geminiChatbot .chatbot-input-area {
+      background: var(--mm-titlebar-bg, #1C1C1F) !important;
+      border-top: 1px solid var(--mm-border, rgba(255, 255, 255, 0.12)) !important;
+      padding: 10px 12px !important;
+      gap: 8px !important;
+    }
+    #geminiChatbot .chatbot-input-area textarea {
+      background: var(--mm-input-bg, #141416) !important;
+      color: var(--mm-text, #F5F5F6) !important;
+      border: 1px solid var(--mm-border, rgba(255, 255, 255, 0.14)) !important;
+      border-radius: 12px !important;
+      padding: 9px 12px !important;
+    }
+    #geminiChatbot .chatbot-input-area textarea:focus {
+      outline: none !important;
+      border-color: #FF4F00 !important;
+      box-shadow: 0 0 0 3px rgba(255, 79, 0, 0.18) !important;
+    }
+    #geminiChatbot .chatbot-input-area button {
+      background: #FF4F00 !important;
+      color: #FFFFFF !important;
+      border-radius: 10px !important;
+      border: none !important;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    #geminiChatbot .chatbot-input-area button:active {
+      transform: scale(0.95) !important;
+    }
   `;
   document.head.appendChild(styleElement);
 }
