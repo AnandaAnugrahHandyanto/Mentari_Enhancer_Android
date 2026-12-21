@@ -1933,23 +1933,31 @@ console.log("Token.js sedang dijalankan!");
         }
 
         /* macOS System Settings & Profile Banner (#user-info-tab) */
-        #token-runner-popup #user-info-tab .user-info-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px;
-            margin-bottom: 14px;
+        #token-runner-popup #user-info-tab .user-card {
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 16px !important;
+            margin-bottom: 12px !important;
+            border-radius: 14px !important;
+            border: 1px solid var(--mm-border, rgba(255,255,255,0.12)) !important;
+            background: var(--mm-surface, #1C1C1F) !important;
         }
         #token-runner-popup #user-info-tab .setting-card {
-            padding: 14px 16px;
-            margin-bottom: 12px;
+            padding: 14px 16px !important;
+            margin-bottom: 12px !important;
+            border-radius: 14px !important;
+            border: 1px solid var(--mm-border, rgba(255,255,255,0.12)) !important;
+            background: var(--mm-surface, #1C1C1F) !important;
         }
         #token-runner-popup #user-info-tab .toggle-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 14px;
-            margin-bottom: 8px;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 12px 14px !important;
+            margin-bottom: 8px !important;
+            border-radius: 10px !important;
+            background: var(--mm-surface-secondary, #222226) !important;
+            border: 1px solid var(--mm-border, rgba(255,255,255,0.08)) !important;
         }
         #token-runner-popup #forum-list,
         #token-runner-popup #notifications-list {
