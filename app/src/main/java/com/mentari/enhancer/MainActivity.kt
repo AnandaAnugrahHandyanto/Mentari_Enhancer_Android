@@ -32,6 +32,10 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         webView.isFocusable = true
         webView.isFocusableInTouchMode = true
+        webView.setOnTouchListener { v, _ ->
+            if (!v.hasFocus()) v.requestFocus()
+            false
+        }
         progressBar = findViewById(R.id.progressBar)
 
         CookieManager.getInstance().setAcceptCookie(true)
