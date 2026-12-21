@@ -30,12 +30,19 @@
         android:focusable="true"
         android:focusableInTouchMode="true" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#334155" />
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="#1E293B"
+        android:layout_height="60dp"
+        android:background="#0F172A"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMentari"
@@ -43,8 +50,13 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/nav_mentari"
-            android:textColor="#E2E8F0" />
+            android:textColor="#E2E8F0"
+            android:textSize="12sp"
+            app:cornerRadius="14dp"
+            app:rippleColor="#336366F1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMyUnpam"
@@ -52,8 +64,13 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/nav_myunpam"
-            android:textColor="#E2E8F0" />
+            android:textColor="#E2E8F0"
+            android:textSize="12sp"
+            app:cornerRadius="14dp"
+            app:rippleColor="#336366F1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRefresh"
@@ -61,16 +78,26 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:text="@string/nav_refresh"
-            android:textColor="#E2E8F0" />
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            app:cornerRadius="14dp"
+            app:rippleColor="#336366F1" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSettings"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="Setting"
-            android:textColor="#E2E8F0" />
+            android:layout_weight="1.15"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Hub"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:backgroundTint="#4F46E5"
+            app:cornerRadius="14dp" />
     </LinearLayout>
 </LinearLayout>

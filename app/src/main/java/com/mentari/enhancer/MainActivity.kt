@@ -139,7 +139,7 @@ class MainActivity : AppCompatActivity() {
             webView.reload()
         }
         findViewById<MaterialButton>(R.id.btnSettings).setOnClickListener {
-            showNativeSettingsDialog()
+            showNativeHubSheet()
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -155,40 +155,98 @@ class MainActivity : AppCompatActivity() {
         webView.loadUrl(URL_MENTARI)
     }
 
-    private fun showNativeSettingsDialog() {
+    private fun showNativeHubSheet() {
+        val sheet = com.google.android.material.bottomsheet.BottomSheetDialog(this)
         val prefs = getSharedPreferences("mentari_chrome_storage", MODE_PRIVATE)
-        val container = android.widget.LinearLayout(this).apply {
+
+        val root = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
-            setPadding(48, 32, 48, 16)
+            setBackgroundColor(android.graphics.Color.parseColor("#0F172A"))
+            setPadding(40, 28, 40, 36)
         }
+
+        val handle = View(this).apply {
+            layoutParams = android.widget.LinearLayout.LayoutParams(96, 10).apply {
+                gravity = android.view.Gravity.CENTER_HORIZONTAL
+                bottomMargin = 20
+            }
+            setBackgroundColor(android.graphics.Color.parseColor("#475569"))
+        }
+        val title = android.widget.TextView(this).apply {
+            text = "Mentari Mod Hub • v7.3"
+            textSize = 18f
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            setPadding(0, 0, 0, 16)
+        }
+
+        val quickRow = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            setPadding(0, 0, 0, 20)
+        }
+        fun addQuickTab(label: String, tabId: String) {
+            val btn = MaterialButton(this).apply {
+                text = label
+                textSize = 11f
+                setTextColor(android.graphics.Color.WHITE)
+                setBackgroundColor(android.graphics.Color.parseColor("#1E293B"))
+                cornerRadius = 24
+                layoutParams = android.widget.LinearLayout.LayoutParams(0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = 10
+                }
+                setOnClickListener {
+                    sheet.dismiss()
+                    webView.evaluateJavascript(
+                        """
+                        (function() {
+                            if (window.toggleTokenPopup) {
+                                var p = document.getElementById('token-runner-popup');
+                                if (!p || p.classList.contains('collapsed')) window.toggleTokenPopup();
+                                var t = document.querySelector('.token-tab[data-tab="$tabId"]');
+                                if (t) t.click();
+                            }
+                        })();
+                        """.trimIndent(),
+                        null
+                    )
+                }
+            }
+            quickRow.addView(btn)
+        }
+        addQuickTab("Forum", "forum-data")
+        addQuickTab("Mhs", "student-data")
+        addQuickTab("Notif", "notifications")
+        addQuickTab("Catatan", "notes-data")
 
         val swQuiz = com.google.android.material.switchmaterial.SwitchMaterial(this).apply {
             text = "Auto Selesai Kuis"
+            setTextColor(android.graphics.Color.parseColor("#E2E8F0"))
             isChecked = prefs.getBoolean("native_auto_finish_quiz", false)
         }
         val swSurvey = com.google.android.material.switchmaterial.SwitchMaterial(this).apply {
             text = "Auto Isi Kuesioner"
+            setTextColor(android.graphics.Color.parseColor("#E2E8F0"))
             isChecked = prefs.getBoolean("native_auto_fill_survey", false)
         }
         val swHaptic = com.google.android.material.switchmaterial.SwitchMaterial(this).apply {
             text = "Haptic Feedback"
+            setTextColor(android.graphics.Color.parseColor("#E2E8F0"))
             isChecked = prefs.getBoolean("native_haptic_enabled", true)
         }
         val etGemini = android.widget.EditText(this).apply {
             hint = "Gemini API Key (opsional)"
+            setHintTextColor(android.graphics.Color.parseColor("#64748B"))
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
             setText(prefs.getString("geminiApiKey", "") ?: "")
             setSingleLine(true)
+            setPadding(0, 20, 0, 20)
         }
-
-        container.addView(swQuiz)
-        container.addView(swSurvey)
-        container.addView(swHaptic)
-        container.addView(etGemini)
-
-        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle("Pengaturan Mentari Enhancer")
-            .setView(container)
-            .setPositiveButton("Simpan") { _, _ ->
+        val btnSave = MaterialButton(this).apply {
+            text = "Simpan Pengaturan"
+            setTextColor(android.graphics.Color.WHITE)
+            setBackgroundColor(android.graphics.Color.parseColor("#4F46E5"))
+            cornerRadius = 24
+            setOnClickListener {
                 val quizOn = swQuiz.isChecked
                 val surveyOn = swSurvey.isChecked
                 val hapticOn = swHaptic.isChecked
@@ -199,11 +257,9 @@ class MainActivity : AppCompatActivity() {
                     .putBoolean("native_auto_fill_survey", surveyOn)
                     .putBoolean("native_haptic_enabled", hapticOn)
                     .apply()
-
                 if (apiKey.isNotEmpty()) {
                     prefs.edit().putString("geminiApiKey", apiKey).apply()
                 }
-
                 webView.evaluateJavascript(
                     """
                     (function() {
@@ -214,8 +270,20 @@ class MainActivity : AppCompatActivity() {
                     """.trimIndent(),
                     null
                 )
+                sheet.dismiss()
             }
-            .setNegativeButton("Tutup", null)
-            .show()
+        }
+
+        root.addView(handle)
+        root.addView(title)
+        root.addView(quickRow)
+        root.addView(swQuiz)
+        root.addView(swSurvey)
+        root.addView(swHaptic)
+        root.addView(etGemini)
+        root.addView(btnSave)
+
+        sheet.setContentView(root)
+        sheet.show()
     }
 }
