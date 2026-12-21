@@ -803,6 +803,12 @@ function addChatbotStyles() {
 
     /* macOS + SaaS Redesign for Gemini Assistant */
     #geminiChatbot {
+      left: 12px !important;
+      right: 12px !important;
+      width: auto !important;
+      max-width: 440px !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
       background: var(--mm-window-bg, #141416) !important;
       color: var(--mm-text, #F5F5F6) !important;
       border: 1px solid var(--mm-border, rgba(255, 255, 255, 0.14)) !important;
