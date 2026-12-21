@@ -2347,7 +2347,7 @@ console.log("Token.js sedang dijalankan!");
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);font-size:12px;">
             <span style="display:inline-flex;align-items:center;gap:6px;color:#34d399;font-weight:600;"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;"></span> Lisensi Aktif</span>
-            <span style="opacity:0.75;font-family:monospace;font-weight:600;">Mentari Enhancer v7.2</span>
+            <span style="opacity:0.75;font-family:monospace;font-weight:600;">Mentari Enhancer v${typeof window.mentariModVersion !== "undefined" ? window.mentariModVersion : (document.getElementById("mentari-mod-token-script")?.dataset?.version || "7.3")}</span>
           </div>
         </div>
         <div class="setting-card" style="padding:14px 16px;">
