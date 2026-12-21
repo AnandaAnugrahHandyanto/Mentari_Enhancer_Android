@@ -32,8 +32,10 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         webView.isFocusable = true
         webView.isFocusableInTouchMode = true
-        webView.setOnTouchListener { v, _ ->
-            if (!v.hasFocus()) v.requestFocus()
+        webView.setOnTouchListener { v, event ->
+            if (event.action == android.view.MotionEvent.ACTION_DOWN) {
+                v.requestFocusFromTouch()
+            }
             false
         }
         progressBar = findViewById(R.id.progressBar)
