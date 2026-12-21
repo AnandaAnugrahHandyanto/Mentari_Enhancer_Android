@@ -1202,6 +1202,42 @@ console.log("Token.js sedang dijalankan!");
         #token-runner-popup.mentari-light .input-field label {
             color: #475569 !important;
         }
+        /* Obsidian & Indigo Overhaul */
+        #token-runner-popup {
+            background: rgba(9, 13, 22, 0.96) !important;
+            border: 1px solid rgba(99, 102, 241, 0.4) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+        }
+        #token-runner-popup .popup-header {
+            background: rgba(15, 23, 42, 0.9) !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+            padding: 12px 16px !important;
+        }
+        #token-runner-popup .token-tabs {
+            background: rgba(15, 23, 42, 0.7) !important;
+            padding: 6px !important;
+            gap: 6px !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1) !important;
+        }
+        #token-runner-popup .token-tab {
+            border-radius: 12px !important;
+            padding: 8px 12px !important;
+            font-weight: 600 !important;
+        }
+        #token-runner-popup .token-tab.active {
+            background: #4F46E5 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+        }
+        #token-runner-popup.mentari-light {
+            background: rgba(248, 250, 252, 0.97) !important;
+            border-color: rgba(99, 102, 241, 0.25) !important;
+        }
+        #token-runner-popup.mentari-light .popup-header,
+        #token-runner-popup.mentari-light .token-tabs {
+            background: rgba(241, 245, 249, 0.95) !important;
+        }
         .animated-card {
             opacity: 0;
             transform: translateY(20px);
