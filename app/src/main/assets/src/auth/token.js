@@ -1205,7 +1205,7 @@ console.log("Token.js sedang dijalankan!");
         /* Obsidian & Indigo Overhaul */
         #token-runner-popup {
             background: rgba(9, 13, 22, 0.96) !important;
-            border: 1px solid rgba(99, 102, 241, 0.4) !important;
+            border: 1px solid rgba(249, 115, 22, 0.45) !important;
             border-radius: 22px !important;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
         }
@@ -1226,9 +1226,9 @@ console.log("Token.js sedang dijalankan!");
             font-weight: 600 !important;
         }
         #token-runner-popup .token-tab.active {
-            background: #4F46E5 !important;
+            background: #F97316 !important;
             color: #FFFFFF !important;
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4) !important;
         }
         #token-runner-popup.mentari-light {
             background: rgba(248, 250, 252, 0.97) !important;
@@ -2019,7 +2019,7 @@ console.log("Token.js sedang dijalankan!");
 
     userInfoTab.innerHTML = `
       <div class="settings-grid" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="setting-card user-card" style="padding:18px;background:linear-gradient(135deg,rgba(99,102,241,0.16),rgba(16,185,129,0.08)) !important;border:1px solid rgba(99,102,241,0.3) !important;">
+        <div class="setting-card user-card" style="padding:18px;background:linear-gradient(135deg,rgba(249,115,22,0.18),rgba(234,88,12,0.08)) !important;border:1px solid rgba(249,115,22,0.35) !important;">
           <div style="display:flex;align-items:center;gap:14px;">
             <div class="user-card-header" style="margin:0;flex-shrink:0;">
               ${userImage}
@@ -2027,7 +2027,7 @@ console.log("Token.js sedang dijalankan!");
             <div class="user-card-body" style="text-align:left;padding:0;min-width:0;flex:1;">
               <h3 class="user-name" style="margin:0 0 4px 0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tokenInfo.fullname}</h3>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="user-nim" style="margin:0;font-size:11px;font-family:monospace;padding:2px 8px;border-radius:999px;background:rgba(99,102,241,0.18);color:#818cf8;font-weight:600;">${tokenInfo.username}</span>
+                <span class="user-nim" style="margin:0;font-size:11px;font-family:monospace;padding:2px 8px;border-radius:999px;background:rgba(249,115,22,0.18);color:#FB923C;font-weight:600;">${tokenInfo.username}</span>
                 <span class="user-role-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;">${tokenInfo.role}</span>
               </div>
             </div>
