@@ -129,7 +129,15 @@ object ScriptInjector {
         webView.evaluateJavascript(chromePolyfill, null)
         for (assetPath in scripts) {
             val js = readAsset(context, assetPath) ?: continue
-            webView.evaluateJavascript(js, null)
+            val guardedJs = """
+                (function() {
+                    window.__mmInjected = window.__mmInjected || {};
+                    if (window.__mmInjected['$assetPath']) return;
+                    window.__mmInjected['$assetPath'] = true;
+                })();
+                $js
+            """.trimIndent()
+            webView.evaluateJavascript(guardedJs, null)
         }
     }
 
