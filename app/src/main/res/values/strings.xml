@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Mentari Enhancer</string>
+    <string name="nav_mentari">MENTARI</string>
+    <string name="nav_myunpam">MyUNPAM</string>
+    <string name="nav_refresh">Refresh</string>
+</resources>
