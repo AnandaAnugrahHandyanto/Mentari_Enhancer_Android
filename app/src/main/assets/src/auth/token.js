@@ -40,6 +40,7 @@ console.log("Token.js sedang dijalankan!");
     if (!popup) return;
     popup.classList.remove("mentari-light", "mentari-dark");
     popup.classList.add("mentari-" + theme);
+    document.documentElement.setAttribute("data-mm-theme", theme);
   }
 
   function setMentariTheme(newTheme) {
@@ -1751,6 +1752,36 @@ console.log("Token.js sedang dijalankan!");
         }
 
         /* macOS Redesign (Forum -> Setting) */
+        #token-runner-popup.mentari-light {
+            --mm-window-bg: #F7F7F8;
+            --mm-surface: #FFFFFF;
+            --mm-surface-secondary: #EFEFF1;
+            --mm-titlebar-bg: #FFFFFF;
+            --mm-border: rgba(0, 0, 0, 0.12);
+            --mm-border-strong: rgba(0, 0, 0, 0.24);
+            --mm-text: #111111;
+            --mm-text-muted: #555558;
+            --mm-input-bg: #FFFFFF;
+            --mm-hover-bg: rgba(0, 0, 0, 0.04);
+            --mm-active-bg: rgba(0, 0, 0, 0.08);
+            background: rgba(247, 247, 248, 0.92);
+            color: #111111;
+        }
+        #token-runner-popup.mentari-light .tab-content-wrapper,
+        #token-runner-popup.mentari-light .token-tab-content {
+            background: #F7F7F8;
+            color: #111111;
+        }
+        #token-runner-popup.mentari-light .token-tabs {
+            background: #EFEFF1;
+            border-right-color: rgba(0, 0, 0, 0.12);
+        }
+        #token-runner-popup.mentari-light .mm-token-macos-header,
+        #token-runner-popup.mentari-light .popup-header {
+            background: #FFFFFF;
+            color: #111111;
+            border-bottom-color: rgba(0, 0, 0, 0.12);
+        }
         @keyframes mmTabFadeIn {
             0% { opacity: 0; transform: translateY(6px); }
             100% { opacity: 1; transform: translateY(0); }
